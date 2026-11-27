@@ -5,7 +5,7 @@ TRAIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${TRAIN_DIR}/.." && pwd)"
 PYTHON="${PYTHON:-/home/iaw/soft/conda/2024.06.1/envs/python3.12/bin/python}"
 
-# Default production candidate selected from train.csv primary view:
+# Default production candidate selected from analysis/Data_All/train_metrics/training_metrics.csv primary view:
 #   selector split: seed=1, test_size=0.2
 #   model: xgb
 #   descriptor: rdkit_xtb_acsf

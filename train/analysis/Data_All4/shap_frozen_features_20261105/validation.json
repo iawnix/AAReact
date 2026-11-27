@@ -1,0 +1,12 @@
+{
+  "explained_rows": 170,
+  "shared_background_rows": 326,
+  "features": 443,
+  "saved_model_prediction_matches": true,
+  "max_additivity_error": 1.565989106389054e-06,
+  "error_allocation_sums_verified": true,
+  "source_hashes_verified": 15,
+  "matched_pairs_verified": 8,
+  "png_files_verified": 7,
+  "repeated_run_predictions_identical": true
+}

@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 train_log="${1:-${SCRIPT_DIR}/train.log}"
-train_metric="${2:-${SCRIPT_DIR}/train.csv}"
+train_metric="${2:-${SCRIPT_DIR}/analysis/Data_All/train_metrics/training_metrics.csv}"
 
 if [ ! -f "${train_log}" ]; then
   printf '[FAIL] Train log does not exist: %s\n' "${train_log}" >&2

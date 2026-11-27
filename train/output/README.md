@@ -43,7 +43,7 @@ Data_All2 是预测候选的来源，目前没有在其上独立训练的模型�
 - Data_All4 新增外部测试预测：[extra_predictions.csv](Data_All4/xgb_rdkit_xtb_acsf/extra_predictions.csv)。
 - Data_All4 未标注候选预测：[pool_predictions.csv](Data_All4/xgb_rdkit_xtb_acsf/pool_predictions.csv)。
 - Data_All3 实验说明：[manifest.json](Data_All3/rea1_train_rea234_test/manifest.json)。
-- Data_All 旧主流程汇总仍在 `train/train.csv`；分析结果在 `train/analysis/Data_All/`，预测结果在 `train/predictions/`，训练日志在 `train/logs/`。
+- Data_All 主流程指标汇总在 `train/analysis/Data_All/train_metrics/training_metrics.csv`；分析结果在 `train/analysis/Data_All/`，预测结果在 `train/predictions/`，训练日志在 `train/logs/`。
 
 ## 2026-11-02 路径整理
 
@@ -73,3 +73,20 @@ Git 跟踪本索引，生成的模型和结果继续忽略。
 | `train/logs/` | 分数据集保存训练日志 |
 
 Data_All3 和 Data_All4 的实验结果直接保存在 `train/output/Data_All3/` 和 `train/output/Data_All4/`，避免与历史分析文件混在一起。
+
+## Data_All4 重新调参
+
+`bash train/9_tune_data_all4.sh` 在 350 条训练数据内部执行折内特征筛选和 Optuna 搜索，
+输出到独立的 `Data_All4/tuned_<运行时间>/`，保留 `xgb_rdkit_xtb_acsf/` 基线结果。
+搜索排名见运行目录的 `cv_ranking.csv`，最终模型、selector、test/extra 指标和 pool
+预测统一在 `final/`。用法和评估规则见 [调参说明](../README_Data_All4_tuning.md)。
+
+旧参数仅训练 326 条、旧参数训练 350 条、重新调参训练 350 条的统一评估：
+[三组公共 train（326 条）/test/extra 对比](Data_All4/three_way_comparison_20261105/README.md)。
+
+补充固定旧特征、旧参数训练 350 条的第四组，并对齐四组对新增 24 条的预测：
+[四组完整对比](Data_All4/four_way_comparison_20261105/README.md)。
+新增模型在该目录 `old_params_frozen_features_350/model.pkl`，逐样本横向表为
+`added_24_aligned_predictions.csv`；新增 24 条仅对 326 条模型属于未见样本。
+
+Data_All3 单底物模型的训练/测试逐样本结果和指标汇总见 [REA-1 单底物汇总表](Data_All3/rea1_train_rea234_test/README.md)，工作簿为 `rea1_train_test_summary.xlsx`。

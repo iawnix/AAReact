@@ -63,3 +63,10 @@ Data_All4 必须先读取 Data_All 当前划分产生的 `train_ids` 和 `test_i
 随机切分，否则会改变原有测试集。
 
 BATCH=3 只在训练完成后作为 extra 输入，用于独立评估；它不能参与特征筛选、超参数搜索或模型选择。
+
+## 重新调参入口
+
+`train/9_tune_data_all4.sh` 直接读取本数据集的原始特征和固定划分，
+在 350 条训练数据内部进行 5 折验证，每折独立拟合特征筛选。
+现有 `3_data_for_train/` 用于原基线训练；新调参结果使用其自身保存的 selector，
+不能与旧特征矩阵混用。详见 [Data_All4 调参说明](../../train/README_Data_All4_tuning.md)。

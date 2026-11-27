@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print block-style AAReact ML metrics from train.csv."""
+"""Print block-style AAReact ML metrics from training_metrics.csv."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pandas as pd
 
 
 TRAIN_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_INPUT = TRAIN_DIR / "train.csv"
+DEFAULT_INPUT = TRAIN_DIR / "analysis" / "Data_All" / "train_metrics" / "training_metrics.csv"
 DEFAULT_OUTPUT = TRAIN_DIR / "analysis" / "Data_All" / "train_metrics" / "model_metrics_table.csv"
 PRIMARY_SEED = 1
 PRIMARY_TEST_SIZE = 0.2

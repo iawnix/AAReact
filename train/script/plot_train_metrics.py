@@ -12,7 +12,7 @@ import pandas as pd
 
 
 TRAIN_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_INPUT = TRAIN_DIR / "train.csv"
+DEFAULT_INPUT = TRAIN_DIR / "analysis" / "Data_All" / "train_metrics" / "training_metrics.csv"
 DEFAULT_OUTPUT_DIR = TRAIN_DIR / "analysis" / "Data_All" / "train_metrics"
 PRIMARY_SEED = 1
 PRIMARY_TEST_SIZE = 0.2
@@ -78,7 +78,7 @@ DESCRIPTOR_FAMILY_LABELS = {
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Visualize AAReact ML train metrics from train.csv.")
+    parser = argparse.ArgumentParser(description="Visualize AAReact ML train metrics from training_metrics.csv.")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument(

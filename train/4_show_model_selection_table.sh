@@ -5,7 +5,7 @@ TRAIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${TRAIN_DIR}/.." && pwd)"
 PYTHON="${PYTHON:-/home/iaw/soft/conda/2024.06.1/envs/python3.12/bin/python}"
 
-INPUT_CSV="${INPUT_CSV:-${TRAIN_DIR}/train.csv}"
+INPUT_CSV="${INPUT_CSV:-${TRAIN_DIR}/analysis/Data_All/train_metrics/training_metrics.csv}"
 OUTPUT_CSV="${OUTPUT_CSV:-${TRAIN_DIR}/analysis/Data_All/train_metrics/model_metrics_table.csv}"
 VIEW="${VIEW:-primary}"
 PRIMARY_SEED="${PRIMARY_SEED:-1}"

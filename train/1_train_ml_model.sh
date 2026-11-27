@@ -54,7 +54,7 @@ finish() {
   local status=$?
   if [ "${status}" -eq 0 ]; then
     ok "Train log saved: ${RUN_LOG}"
-    ok "Extract metrics with: ${TRAIN_DIR}/2_extract_train_model_metric.sh ${RUN_LOG} ${TRAIN_DIR}/train_${RUN_ID}.csv"
+    ok "Extract metrics with: ${TRAIN_DIR}/2_extract_train_model_metric.sh ${RUN_LOG} ${TRAIN_DIR}/analysis/Data_All/train_metrics/training_metrics_${RUN_ID}.csv"
   else
     fail "Training workflow failed with status ${status}. Log saved: ${RUN_LOG}"
   fi
