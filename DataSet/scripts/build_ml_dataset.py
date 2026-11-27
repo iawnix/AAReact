@@ -43,13 +43,13 @@ FEATURE_CONFIGS = {
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build target-specific ML datasets from Data_All raw feature CSV files.")
-    parser.add_argument("--base", type=Path, default=Path("/home/iaw/DATA2/AAReact/DataSet/Data_All"))
+    parser = argparse.ArgumentParser(description="Build target-specific ML datasets from the active DataSet raw feature CSV files.")
+    parser.add_argument("--base", type=Path, default=PROJECT_ROOT / "DataSet")
     parser.add_argument(
         "--source-csv",
         type=Path,
         default=None,
-        help="Authoritative source CSV for DATA_ID/TEMP/PRESSURE/BATCH/target values. Defaults to base/full_data_436-20260723.csv.",
+        help="Authoritative source CSV for DATA_ID/TEMP/PRESSURE/BATCH/target values. Defaults to base/data/full_data_478.csv.",
     )
     parser.add_argument("--target", choices=["ee", "ddg"], required=True)
     parser.add_argument("--features", nargs="+", default=list(FEATURE_CONFIGS.keys()), choices=list(FEATURE_CONFIGS.keys()))
@@ -294,6 +294,15 @@ def build_one(feature_name: str, args: argparse.Namespace, source_metadata: pd.D
         random_state=args.seed,
     )
 
+    catalog_path = args.base / "splits" / "catalog.json"
+    if catalog_path.exists():
+        fixed = json.loads(catalog_path.read_text()).get("targets", {}).get(target, {}).get(split_tag(args.seed, args.test_size))
+        if fixed:
+            for label, indices in [("train", train_test_idx[train_rel]), ("test", train_test_idx[test_rel]), ("extra", extra_idx)]:
+                actual = [data_name[int(i)] for i in indices]
+                if actual != fixed[label + "_ids"]:
+                    raise ValueError(f"{label} IDs differ from frozen split catalog: {catalog_path}")
+
     train_test_x_raw = data_x[train_test_idx]
     extra_x_raw = data_x[extra_idx] if len(extra_idx) else np.empty((0, data_x.shape[1]))
     train_x_raw = train_test_x_raw[train_rel]
@@ -451,7 +460,7 @@ def main() -> None:
     args = parse_args()
     target = normalize_target(args.target)
     target_col = target_column(target)
-    source_csv = args.source_csv or (args.base / "full_data_436-20260723.csv")
+    source_csv = args.source_csv or (args.base / "data" / "full_data_478.csv")
     source_metadata = load_source_metadata(source_csv, target_col)
     summaries = [build_one(feature_name, args, source_metadata, source_csv) for feature_name in args.features]
     print(json.dumps({

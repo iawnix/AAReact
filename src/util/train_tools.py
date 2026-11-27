@@ -41,15 +41,16 @@ def build_model(model_name: str, seed: int, n_cpu: int) -> Union[RandomForestReg
         raise RuntimeError("Error[iaw]>: Unsupported model, {}".format(model_name))
 
 
-def _param_grid_for(model_name: str) -> dict:
-    if model_name == "rf":
-        return RF_PARAM_GRID
-    elif model_name == "xgb":
-        return XGB_PARAM_GRID
-    elif model_name == "lgb":
-        return LGB_PARAM_GRID
-    else:
-        raise RuntimeError("Error[iaw]>: Unsupported model, {}".format(model_name))
+def _load_search_space(space_file=None):
+    import tomllib
+    path = Path(space_file) if space_file else Path(__file__).resolve().parents[2] / "config/hyper_space/ddg.toml"
+    with path.open("rb") as handle:
+        return tomllib.load(handle)
+
+
+def _param_grid_for(model_name: str, space_file=None) -> dict:
+    grid = _load_search_space(space_file)[model_name]["grid"]
+    return {key: [None if item == "None" else item for item in values] for key, values in grid.items()}
 
 
 def _scoring_for_metric(metric: str) -> str:
@@ -85,48 +86,23 @@ def _objective_value(mean_score: float, std_score: float, train_gap: float,
     )
 
 
-def _suggest_optuna_params(trial, model_name: str) -> dict:
-    if model_name == "rf":
-        return {
-            "n_estimators": trial.suggest_int("n_estimators", 100, 800, step=50),
-            "max_depth": trial.suggest_categorical(
-                "max_depth",
-                [None, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30, 40],
-            ),
-            "min_samples_split": trial.suggest_int("min_samples_split", 2, 50),
-            "min_samples_leaf": trial.suggest_int("min_samples_leaf", 1, 30),
-            "max_features": trial.suggest_float("max_features", 0.3, 1.0),
-            "ccp_alpha": trial.suggest_float("ccp_alpha", 1e-8, 5e-2, log=True),
-            "bootstrap": trial.suggest_categorical("bootstrap", [True, False]),
-        }
-    if model_name == "xgb":
-        return {
-            "n_estimators": trial.suggest_int("n_estimators", 30, 400, step=10),
-            "learning_rate": trial.suggest_float("learning_rate", 0.01, 0.2, log=True),
-            "max_depth": trial.suggest_int("max_depth", 2, 8),
-            "min_child_weight": trial.suggest_int("min_child_weight", 1, 30),
-            "subsample": trial.suggest_float("subsample", 0.5, 1.0),
-            "colsample_bytree": trial.suggest_float("colsample_bytree", 0.5, 1.0),
-            "reg_alpha": trial.suggest_float("reg_alpha", 1e-8, 10.0, log=True),
-            "reg_lambda": trial.suggest_float("reg_lambda", 1e-3, 30.0, log=True),
-            "gamma": trial.suggest_float("gamma", 0.0, 5.0),
-        }
-    if model_name == "lgb":
-        max_depth = trial.suggest_int("max_depth", 2, 8)
-        max_leaves = min(64, max(4, 2 ** max_depth - 1))
-        return {
-            "n_estimators": trial.suggest_int("n_estimators", 30, 400, step=10),
-            "learning_rate": trial.suggest_float("learning_rate", 0.01, 0.2, log=True),
-            "max_depth": max_depth,
-            "num_leaves": trial.suggest_int("num_leaves", 4, max_leaves),
-            "min_child_samples": trial.suggest_int("min_child_samples", 5, 80),
-            "subsample": trial.suggest_float("subsample", 0.5, 1.0),
-            "colsample_bytree": trial.suggest_float("colsample_bytree", 0.5, 1.0),
-            "reg_alpha": trial.suggest_float("reg_alpha", 1e-8, 10.0, log=True),
-            "reg_lambda": trial.suggest_float("reg_lambda", 1e-3, 30.0, log=True),
-            "min_split_gain": trial.suggest_float("min_split_gain", 0.0, 2.0),
-        }
-    raise RuntimeError("Error[iaw]>: Unsupported model, {}".format(model_name))
+def _suggest_optuna_params(trial, model_name: str, space_file=None) -> dict:
+    params = {}
+    for key, original in _load_search_space(space_file)[model_name]["optuna"].items():
+        spec = dict(original)
+        kind = spec.pop("type")
+        if spec.pop("depth_cap", False):
+            spec["high"] = min(spec["high"], max(spec["low"], 2 ** params["max_depth"] - 1))
+        if kind == "categorical":
+            choices = [None if v == "None" else v for v in spec["choices"]]
+            params[key] = trial.suggest_categorical(key, choices)
+        elif kind == "int":
+            params[key] = trial.suggest_int(key, **spec)
+        elif kind == "float":
+            params[key] = trial.suggest_float(key, **spec)
+        else:
+            raise ValueError(f"Unknown search distribution: {kind}")
+    return params
 
 
 def _write_json(fp: Path, payload: dict) -> None:
@@ -136,11 +112,11 @@ def _write_json(fp: Path, payload: dict) -> None:
 
 def search_params_grid(model_name: str, X_train, y_train, seed: int, n_cpu_opt: int, n_cpu_model: int,
                        cv: int = 5, metric: str = "rmse", shuffle_cv: bool = True,
-                       objective_std_penalty: float = 0.1, train_gap_penalty: float = 0.0) -> tuple[dict, dict]:
+                       objective_std_penalty: float = 0.1, train_gap_penalty: float = 0.0, space_file=None) -> tuple[dict, dict]:
     """
     GridSearchCV hyperparameter search.
     """
-    param_grid = _param_grid_for(model_name)
+    param_grid = _param_grid_for(model_name, space_file)
     scoring = _scoring_for_metric(metric)
     cv_obj = _cv_splitter(cv, seed, shuffle_cv)
     base_model = build_model(model_name, seed, n_cpu = n_cpu_model)
@@ -193,7 +169,7 @@ def search_params_optuna(model_name: str, X_train, y_train, seed: int, n_cpu_opt
                          cv: int = 5, metric: str = "rmse", shuffle_cv: bool = True,
                          n_trials: int = 150, n_startup_trials: int = 20,
                          objective_std_penalty: float = 0.1, train_gap_penalty: float = 0.0,
-                         study_dir: Union[str, None] = None) -> tuple[dict, dict]:
+                         study_dir: Union[str, None] = None, space_file=None) -> tuple[dict, dict]:
     """
     Optuna hyperparameter search with CV inside each trial.
     """
@@ -204,7 +180,7 @@ def search_params_optuna(model_name: str, X_train, y_train, seed: int, n_cpu_opt
     optuna.logging.set_verbosity(optuna.logging.WARNING)
 
     def objective(trial) -> float:
-        params = _suggest_optuna_params(trial, model_name)
+        params = _suggest_optuna_params(trial, model_name, space_file)
         model = build_model(model_name, seed, n_cpu=n_cpu_model)
         model.set_params(**params)
         scores = cross_validate(
@@ -286,7 +262,7 @@ def search_params(model_name: str, X_train, y_train, seed: int, n_cpu_opt: int, 
                   cv: int = 5, method: str = "grid", metric: str = "rmse", shuffle_cv: bool = True,
                   n_trials: int = 150, n_startup_trials: int = 20,
                   objective_std_penalty: float = 0.1, train_gap_penalty: float = 0.0,
-                  study_dir: Union[str, None] = None) -> tuple[dict, dict]:
+                  study_dir: Union[str, None] = None, space_file=None) -> tuple[dict, dict]:
     method = str(method).lower()
     if method == "grid":
         return search_params_grid(
@@ -301,6 +277,7 @@ def search_params(model_name: str, X_train, y_train, seed: int, n_cpu_opt: int, 
             shuffle_cv=shuffle_cv,
             objective_std_penalty=objective_std_penalty,
             train_gap_penalty=train_gap_penalty,
+            space_file=space_file,
         )
     if method == "optuna":
         return search_params_optuna(
@@ -317,6 +294,7 @@ def search_params(model_name: str, X_train, y_train, seed: int, n_cpu_opt: int, 
             n_startup_trials=n_startup_trials,
             objective_std_penalty=objective_std_penalty,
             train_gap_penalty=train_gap_penalty,
+            space_file=space_file,
             study_dir=study_dir,
         )
     raise ValueError("Unsupported search method: {}. Use grid or optuna.".format(method))

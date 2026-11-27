@@ -4,7 +4,7 @@
 The expected input is the feature matrix produced by the DataSet workflow,
 for example:
 
-  DataSet/Data_All/3_data_for_train/ddg/seed_1_test_0-2/rdkit_soap_acsf/extra_data_x.npy
+  DataSet/3_data_for_train/ddg/seed_1_test_0-2/rdkit_soap_acsf/extra_data_x.npy
 
 For raw molecule inputs, use src/AHO_predict.py instead.
 """
@@ -82,7 +82,6 @@ def inferred_data_dir(args: argparse.Namespace) -> Path:
     return (
         PROJECT_ROOT
         / "DataSet"
-        / "Data_All"
         / "3_data_for_train"
         / args.target
         / args.split
@@ -93,9 +92,9 @@ def inferred_data_dir(args: argparse.Namespace) -> Path:
 def inferred_model_path(args: argparse.Namespace) -> Path:
     return (
         TRAIN_DIR
-        / "output"
-        / "Data_All"
-        / "pt"
+        / "runs"
+        / "DataSet"
+        / "models"
         / args.target
         / f"hyper_{args.hyper_split}"
         / f"search_{args.search_method}"
@@ -114,7 +113,7 @@ def inferred_output_path(args: argparse.Namespace) -> Path:
         args.descriptor,
         args.dataset,
     )
-    return TRAIN_DIR / "predictions" / "Data_All" / name
+    return TRAIN_DIR / "predictions" / "DataSet" / name
 
 
 def existing_optional(path: Path | None) -> Path | None:

@@ -1,0 +1,7 @@
+{
+  "models_verified": 405,
+  "maximum_test_rmse_difference": 1.3877787807814457e-16,
+  "primary_maximum_prediction_difference": 4.440892098500626e-16,
+  "status": "passed",
+  "note": "使用配套的 BATCH=0 输入快照验证，保留原模型数值。"
+}

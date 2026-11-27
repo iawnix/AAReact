@@ -1,0 +1,12 @@
+{
+  "max_depth": 7,
+  "n_estimators": 190,
+  "learning_rate": 0.1779015855088073,
+  "num_leaves": 16,
+  "min_child_samples": 12,
+  "subsample": 0.9104042240167399,
+  "colsample_bytree": 0.9682928371080975,
+  "reg_alpha": 0.0011842183540855245,
+  "reg_lambda": 0.012001399448724826,
+  "min_split_gain": 0.0005412562283902784
+}

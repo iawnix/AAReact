@@ -27,7 +27,7 @@ ALWAYS_KEEP_FEATURES = ["TEMP", "PRESSURE"]
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Combine target-specific single-feature ML datasets.")
-    parser.add_argument("--base", type=Path, default=Path("/home/iaw/DATA2/AAReact/DataSet/Data_All"))
+    parser.add_argument("--base", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--target", choices=["ee", "ddg"], required=True)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--test-size", type=float, default=0.2)

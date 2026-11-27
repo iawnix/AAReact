@@ -1,0 +1,10 @@
+summary,group,label,mean_abs_shap_sum,percent
+descriptor_source,rdkit,RDKit,0.9181575403042622,67.90964023877663
+descriptor_source,xtb,xTB,0.17738885346366498,13.120202897962992
+descriptor_source,acsf,ACSF,0.1501122855543493,11.10274746971878
+descriptor_source,condition,Condition,0.10636959983799406,7.867409393541607
+molecular_role,catalyst,Catalyst features,0.9615005893000576,71.11542000417586
+molecular_role,reactant,Reactant features,0.23905018030436595,17.680856531554006
+molecular_role,pressure,Pressure,0.09960583055483326,7.367141064290262
+molecular_role,solvent,Solvent features,0.04510790971785299,3.3363140707285353
+molecular_role,temperature,Temperature,0.0067637692831608075,0.5002683292513459

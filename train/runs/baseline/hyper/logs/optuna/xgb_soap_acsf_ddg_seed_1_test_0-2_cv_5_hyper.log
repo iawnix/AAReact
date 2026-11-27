@@ -1,0 +1,18 @@
+SearchMethod: optuna
+BestParams:
+n_estimators: 360
+learning_rate: 0.08876997484449439
+max_depth: 8
+min_child_weight: 2
+subsample: 0.6225062913407369
+colsample_bytree: 0.9997478011148387
+reg_alpha: 2.216254407863275e-06
+reg_lambda: 3.7562469386619677
+gamma: 0.003409996193222933
+Metric, TrainSet, TestSet
+R2, 0.9974, 0.9317
+MSE, 0.0022, 0.0568
+MAE, 0.0327, 0.1552
+RMSE, 0.0471, 0.2384
+Target, ddg
+SearchSummary, {"best_cv_mean": 0.4040562525461218, "best_cv_std": 0.09338336454270786, "best_objective": 0.4133945890003926, "best_train_cv_gap": 0.35653477422437113, "best_train_mean": 0.04752147832175069, "best_trial_number": 237, "cv": 5, "method": "optuna", "metric": "rmse", "n_startup_trials": 20, "n_trials": 400, "objective_std_penalty": 0.1, "shuffle_cv": true, "study_dir": "/home/iaw/DATA2/AAReact/train/runs/baseline/hyper/study/ddg/seed_1_test_0-2/xgb_soap_acsf", "train_gap_penalty": 0.0, "trials_csv": "/home/iaw/DATA2/AAReact/train/runs/baseline/hyper/study/ddg/seed_1_test_0-2/xgb_soap_acsf/trials.csv"}

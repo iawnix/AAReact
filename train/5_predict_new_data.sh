@@ -4,30 +4,26 @@ set -euo pipefail
 TRAIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${TRAIN_DIR}/.." && pwd)"
 PYTHON="${PYTHON:-/home/iaw/soft/conda/2024.06.1/envs/python3.12/bin/python}"
+source "${PROJECT_ROOT}/config/scripts/common.sh"
 
-# Default production candidate selected from analysis/Data_All/train_metrics/training_metrics.csv primary view:
-#   selector split: seed=1, test_size=0.2
-#   model: xgb
-#   descriptor: rdkit_xtb_acsf
-#   RMSE_test=0.2184, MAE_test=0.1514, R2_test=0.9427, Spearmanr_test=0.9395
-# Override these with environment variables when predicting a different split/model.
-TARGET="${TARGET:-ddg}"
-HYPER_SPLIT="${HYPER_SPLIT:-seed_1_test_0-2}"
-SEARCH_METHOD="${SEARCH_METHOD:-optuna}"
-SPLIT="${SPLIT:-seed_1_test_0-2}"
-MODEL_NAME="${MODEL_NAME:-xgb}"
-DESCRIPTOR="${DESCRIPTOR:-rdkit_xtb_acsf}"
+# 主模型身份从总配置读取；不把单个试跑视为全模型比较结果。
+TARGET="${TARGET:-$(field primary_target)}"
+HYPER_SPLIT="${HYPER_SPLIT:-$(field reference_split)}"
+SEARCH_METHOD="${SEARCH_METHOD:-$(field primary_method)}"
+SPLIT="${SPLIT:-$(field primary_split)}"
+MODEL_NAME="${MODEL_NAME:-$(field primary_model)}"
+DESCRIPTOR="${DESCRIPTOR:-$(field primary_descriptor)}"
 DATASET="${DATASET:-extra}"
 SELECTION_SEED="${SELECTION_SEED:-1}"
 SELECTION_TEST_SIZE="${SELECTION_TEST_SIZE:-0.2}"
-SELECTION_RMSE_TEST="${SELECTION_RMSE_TEST:-0.2184}"
-SELECTION_MAE_TEST="${SELECTION_MAE_TEST:-0.1514}"
-SELECTION_R2_TEST="${SELECTION_R2_TEST:-0.9427}"
-SELECTION_SPEARMANR_TEST="${SELECTION_SPEARMANR_TEST:-0.9395}"
+SELECTION_RMSE_TEST="${SELECTION_RMSE_TEST:-not_recorded}"
+SELECTION_MAE_TEST="${SELECTION_MAE_TEST:-not_recorded}"
+SELECTION_R2_TEST="${SELECTION_R2_TEST:-not_recorded}"
+SELECTION_SPEARMANR_TEST="${SELECTION_SPEARMANR_TEST:-not_recorded}"
 
-MODEL_PATH="${MODEL_PATH:-${TRAIN_DIR}/output/Data_All/pt/${TARGET}/hyper_${HYPER_SPLIT}/search_${SEARCH_METHOD}/${SPLIT}/${MODEL_NAME}_${DESCRIPTOR}.pkl}"
-DATA_DIR="${DATA_DIR:-${PROJECT_ROOT}/DataSet/Data_All/3_data_for_train/${TARGET}/${SPLIT}/${DESCRIPTOR}}"
-OUTPUT="${OUTPUT:-${TRAIN_DIR}/predictions/Data_All/${TARGET}_hyper_${HYPER_SPLIT}_search_${SEARCH_METHOD}_split_${SPLIT}_${MODEL_NAME}_${DESCRIPTOR}_${DATASET}_predictions.csv}"
+MODEL_PATH="${MODEL_PATH:-${RUN_ROOT}/models/${TARGET}/hyper_${HYPER_SPLIT}/search_${SEARCH_METHOD}/${SPLIT}/${MODEL_NAME}_${DESCRIPTOR}.pkl}"
+DATA_DIR="${DATA_DIR:-${DATASET_ROOT}/3_data_for_train/${TARGET}/${SPLIT}/${DESCRIPTOR}}"
+OUTPUT="${OUTPUT:-${PREDICTION_ROOT}/extra_batch1/${TARGET}_hyper_${HYPER_SPLIT}_search_${SEARCH_METHOD}_split_${SPLIT}_${MODEL_NAME}_${DESCRIPTOR}_${DATASET}_predictions.csv}"
 DATA_X="${DATA_X:-${DATA_DIR}/${DATASET}_data_x.npy}"
 
 if [[ ! -f "${MODEL_PATH}" ]]; then
@@ -41,6 +37,24 @@ fi
 if [[ ! -f "${DATA_X}" ]]; then
   printf '[FAIL] Feature matrix does not exist: %s\n' "${DATA_X}" >&2
   exit 1
+fi
+if [[ "${DATASET}" == "extra" ]]; then
+  BATCH_FILE="${DATA_DIR}/${DATASET}_data_batch.pkl"
+  if [[ ! -f "${BATCH_FILE}" ]]; then
+    printf '[FAIL] Extra batch manifest does not exist: %s\n' "${BATCH_FILE}" >&2
+    exit 1
+  fi
+  "${PYTHON}" - "${BATCH_FILE}" <<'PY'
+import pickle
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+values = pickle.loads(path.read_bytes())
+unique = sorted({float(value) for value in values})
+if unique != [1]:
+    raise SystemExit(f"Extra prediction data must contain only BATCH=1: {path} -> {unique}")
+PY
 fi
 
 printf '[INFO] AAReact prediction workflow\n'

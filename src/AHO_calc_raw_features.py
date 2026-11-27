@@ -51,6 +51,18 @@ def _smiles_from_sdf(sdf_fp: str, mol_name: str) -> str:
 
     return Chem.MolToSmiles(mol)
 
+
+def _sdf_path(mol_name: str) -> str:
+    """Resolve both legacy flat SDF folders and the organized dataset layout."""
+    flat = os.path.join(SDF_HOME, mol_name + ".sdf")
+    if os.path.exists(flat):
+        return flat
+    prefix = str(mol_name).split("-", 1)[0]
+    grouped = os.path.join(SDF_HOME, prefix, mol_name + ".sdf")
+    if os.path.exists(grouped):
+        return grouped
+    return flat
+
 def _resolve_smiles(smi: Any, sdf_fp: str, mol_name: str) -> str:
     if isinstance(smi, str) and smi.strip():
         return smi
@@ -76,7 +88,7 @@ def calc_features(dat: pd.DataFrame, desc_type: str, out_fp: str) -> None:
         i_smi_s = dat.loc[i, smi_col_n].to_list()
 
         # sdf_fp_s: rea_sdf_fp, sol_sdf_fp, cat_sdf_fp
-        i_sdf_s = [os.path.join(SDF_HOME, name + ".sdf") for name in dat.loc[i, name_col_n].to_list()]
+        i_sdf_s = [_sdf_path(name) for name in dat.loc[i, name_col_n].to_list()]
 
         # name_s: rea_name, sol_name, cat_name
         i_name_s = dat.loc[i, name_col_n].to_list()
@@ -182,7 +194,7 @@ def calc_rdkit_desc_features(smi_s: Tuple[str, str, str]
         if i_name in cache.keys():
             out_feat.append(cache[i_name])
         else:
-            i_sdf = os.path.join(SDF_HOME, i_name + ".sdf")
+            i_sdf = _sdf_path(i_name)
             i_featurizer = rdkit_featurizer(smi = _resolve_smiles(i_smi, i_sdf, i_name))
             _i_feat = i_featurizer.calc_rdkit_descrip()
             out_feat.append(_i_feat)
@@ -207,7 +219,7 @@ def calc_rdkit_morgan_features(smi_s: Tuple[str, str, str]
         if i_name in cache.keys():
             out_feat.append(cache[i_name])
         else:
-            i_sdf = os.path.join(SDF_HOME, i_name + ".sdf")
+            i_sdf = _sdf_path(i_name)
             i_featurizer = rdkit_featurizer(smi = _resolve_smiles(i_smi, i_sdf, i_name))
             _i_feat = i_featurizer.calc_morgan_fp().ToList()
             out_feat.append(_i_feat)

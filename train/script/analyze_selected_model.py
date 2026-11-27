@@ -31,7 +31,7 @@ DEFAULT_SEARCH_METHOD = "optuna"
 DEFAULT_SPLIT = "seed_1_test_0-2"
 DEFAULT_MODEL_NAME = "xgb"
 DEFAULT_DESCRIPTOR = "rdkit_xtb_acsf"
-DEFAULT_OUTPUT_DIR = TRAIN_DIR / "analysis" / "Data_All" / "selected_model"
+DEFAULT_OUTPUT_DIR = TRAIN_DIR / "analysis" / "DataSet" / "selected_model"
 DDG_R_KCAL = 0.001987
 CELSIUS_TO_KELVIN = 273.15
 
@@ -86,7 +86,7 @@ def parse_args() -> argparse.Namespace:
         "--source-csv",
         type=Path,
         default=None,
-        help="Raw full_data CSV with DATA_ID/TEMP/EE/DDG. If omitted, use the latest DataSet/Data_All/full_data_*.csv.",
+        help="Canonical DataSet CSV with DATA_ID/TEMP/EE/DDG. If omitted, use DataSet/data/full_data_478.csv.",
     )
     return parser.parse_args()
 
@@ -115,6 +115,7 @@ def infer_config(args: argparse.Namespace) -> Path:
     return (
         PROJECT_ROOT
         / "config"
+        / "generated"
         / "train"
         / args.target
         / "hyper_{}".format(args.hyper_split)
@@ -289,10 +290,8 @@ def ddg_to_ee(ddg: np.ndarray, temp_c: np.ndarray) -> np.ndarray:
 def infer_source_csv(source_csv: Path | None) -> Path | None:
     if source_csv is not None:
         return source_csv
-    candidates = sorted((PROJECT_ROOT / "DataSet" / "Data_All").glob("full_data_*.csv"))
-    if not candidates:
-        return None
-    return candidates[-1]
+    canonical = PROJECT_ROOT / "DataSet" / "data" / "full_data_478.csv"
+    return canonical if canonical.exists() else None
 
 
 def load_source_data(source_csv: Path | None) -> tuple[pd.DataFrame | None, dict[str, object]]:

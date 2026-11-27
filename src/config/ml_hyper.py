@@ -30,6 +30,7 @@ class search_params:
     objective_std_penalty: float = 0.1
     train_gap_penalty: float = 0.0
     study_dir: str = ""
+    space_file: str = ""
 
 @dataclass
 class ml_hyper_config:

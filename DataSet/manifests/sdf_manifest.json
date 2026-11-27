@@ -1,0 +1,623 @@
+{
+  "dataset": "DataSet",
+  "source_dataset": "active_dataset",
+  "counts": {
+    "CAT": 60,
+    "SOL": 8,
+    "PRO_R": 4,
+    "PRO_S": 4,
+    "REA": 11
+  },
+  "total_files": 87,
+  "files": [
+    {
+      "kind": "CAT",
+      "name": "CAT-1",
+      "path": "sdf/CAT/CAT-1.sdf",
+      "sha256": "f817ea3902f05b499ad88b21e0ac64e1a352801ccc8f021b0672b7de436edbe4",
+      "bytes": 6783
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-10",
+      "path": "sdf/CAT/CAT-10.sdf",
+      "sha256": "6c82a2c54a0bd440d34e00c2cf407f519bf393faaeda24a8885633f6222e84e8",
+      "bytes": 7403
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-11",
+      "path": "sdf/CAT/CAT-11.sdf",
+      "sha256": "56226803268303f646980867177d02e9fa6b2959a9cd70048dcfa2a28a63a71e",
+      "bytes": 7698
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-12",
+      "path": "sdf/CAT/CAT-12.sdf",
+      "sha256": "d90981079ecfa3f4c1385f28e422feee00a10daf6369a05a0f7965e482ba5198",
+      "bytes": 9858
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-13",
+      "path": "sdf/CAT/CAT-13.sdf",
+      "sha256": "b5315193eedb5bf7c2506489ec08caa4df80a44c6405253c3fbcc73248d0b1f3",
+      "bytes": 8633
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-14",
+      "path": "sdf/CAT/CAT-14.sdf",
+      "sha256": "6d7dd375376507bb97ac1d7e4a860e2aaadaed9e6647ebce9fc4711948ca72a6",
+      "bytes": 7454
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-15",
+      "path": "sdf/CAT/CAT-15.sdf",
+      "sha256": "96c911184db6cb94f2c2f253003b2edb664a59a6ac0ab0f1f2164937419e4eb4",
+      "bytes": 15870
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-16",
+      "path": "sdf/CAT/CAT-16.sdf",
+      "sha256": "b6eca519abb689ea3297003c6afd01102691e9e57e53e1c8f59b75685ef4a8d7",
+      "bytes": 11555
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-17",
+      "path": "sdf/CAT/CAT-17.sdf",
+      "sha256": "c12290a85e88e2aafabe240bc853a0e0a877738ebf44bbef3e07b2040f299f42",
+      "bytes": 11104
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-18",
+      "path": "sdf/CAT/CAT-18.sdf",
+      "sha256": "ed7cea082d1749fda5e28a48d0affc11377da9d7c88b36d66c54cef6bfeaa827",
+      "bytes": 8164
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-19",
+      "path": "sdf/CAT/CAT-19.sdf",
+      "sha256": "6c7f2ec2934e1a3f3523418bd53d5963ed2fbe917f0042155991fd7e6bb876f2",
+      "bytes": 7223
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-2",
+      "path": "sdf/CAT/CAT-2.sdf",
+      "sha256": "d9f66625e8f6cd989906fb81aacf65f53e8f1e8378e822d53eabfe5a31140662",
+      "bytes": 6411
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-20",
+      "path": "sdf/CAT/CAT-20.sdf",
+      "sha256": "b108c8b0047318e7d8ff1edacf06fb45465b1b734a551ae516da2e35a0fee488",
+      "bytes": 9378
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-21",
+      "path": "sdf/CAT/CAT-21.sdf",
+      "sha256": "ae21aff4b9b548433aa6582a52b90195299bcdf95de73245d56092ca2e7eccce",
+      "bytes": 8959
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-23",
+      "path": "sdf/CAT/CAT-23.sdf",
+      "sha256": "f7db0de34cbe121a1755d92718d2fd715118f015df3f1e95f11f86921f2bf9df",
+      "bytes": 10231
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-24",
+      "path": "sdf/CAT/CAT-24.sdf",
+      "sha256": "e126c4eacf72e6da9c728fb0da6d3df721be9c154b46969a445c8e23a118eedb",
+      "bytes": 11015
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-25",
+      "path": "sdf/CAT/CAT-25.sdf",
+      "sha256": "0aa4930d0373d833a1617ae19868f1cf74630b25bff107623a27bb1fca3fbcb8",
+      "bytes": 11253
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-26",
+      "path": "sdf/CAT/CAT-26.sdf",
+      "sha256": "35e9a89250c40b2ecc1d6005c7484b74c022cd349ea392d1dd2f1c1c5f131cdd",
+      "bytes": 9555
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-27",
+      "path": "sdf/CAT/CAT-27.sdf",
+      "sha256": "427257add71bd350ce8981fefcdaf708427e769e02d4372af3ff1b03e168b1b0",
+      "bytes": 8256
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-28",
+      "path": "sdf/CAT/CAT-28.sdf",
+      "sha256": "2408ce2713bed2ce46305449ad1efccaab565d7ac2e20cf6035ae0408a4aca3a",
+      "bytes": 4978
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-29",
+      "path": "sdf/CAT/CAT-29.sdf",
+      "sha256": "cba9fb2c61f5aaa8fbb644b1a1dac5075716459e371e7331590054e8b70164d8",
+      "bytes": 5956
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-3",
+      "path": "sdf/CAT/CAT-3.sdf",
+      "sha256": "c55df3b3455590d1fe3e1ac47d1be423b2cc523088735e297eb0314e3bbd5a45",
+      "bytes": 15142
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-30",
+      "path": "sdf/CAT/CAT-30.sdf",
+      "sha256": "1c2d06e97f4e3893f52399965e00400fdd5a9b861fac8f1838fa23df52152337",
+      "bytes": 6842
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-31",
+      "path": "sdf/CAT/CAT-31.sdf",
+      "sha256": "b0a28c8517f4b43d0c2265f6c2f0db6f87e0039fc3432d13f7e990ce1c6bd5a6",
+      "bytes": 6910
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-32",
+      "path": "sdf/CAT/CAT-32.sdf",
+      "sha256": "4efe8b283fd9da80f97a1660991bb3901062cb05c421aae023096558812e60e1",
+      "bytes": 5302
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-33",
+      "path": "sdf/CAT/CAT-33.sdf",
+      "sha256": "ebb70a55e1058d2184e96de2fed04e272c88e0d357bfe4749b38c50d7c0fe96d",
+      "bytes": 6140
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-34",
+      "path": "sdf/CAT/CAT-34.sdf",
+      "sha256": "f59364b0d28ad5eac7b6d3772ffb599a9b43747fa4eab16851cfcf43efa8307b",
+      "bytes": 7026
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-35",
+      "path": "sdf/CAT/CAT-35.sdf",
+      "sha256": "81e091a541c6a249390650aea11a9a9ab862f9e0a2b821b15ac50831a7af2e29",
+      "bytes": 6167
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-36",
+      "path": "sdf/CAT/CAT-36.sdf",
+      "sha256": "5146945c7cf88c01fc90d5e968622e55c59a7b1ce72d2d1a4c548c515d6a40bb",
+      "bytes": 7054
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-37",
+      "path": "sdf/CAT/CAT-37.sdf",
+      "sha256": "07aeaab6591fa988274e87ae23bd04bc83587d0edd2679a0cee1b480713303aa",
+      "bytes": 7954
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-4",
+      "path": "sdf/CAT/CAT-4.sdf",
+      "sha256": "ebbf44ed013b408caf832f9bbbd505647ee938687dbcf62054b40d8b44cd5e8e",
+      "bytes": 6031
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-40",
+      "path": "sdf/CAT/CAT-40.sdf",
+      "sha256": "b7bf9dd475ca75981997a95a070aa1a305f54412a98d22aa2a93a64562b82f68",
+      "bytes": 6130
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-41",
+      "path": "sdf/CAT/CAT-41.sdf",
+      "sha256": "c1ea460575611608907a8d054e5d9ef678cc5aa35a0af72f9f43941fd738715d",
+      "bytes": 7367
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-42",
+      "path": "sdf/CAT/CAT-42.sdf",
+      "sha256": "aa9542c7830d0acaa3c553859d8da5d315f093586ad547c191a06faf549b46bd",
+      "bytes": 10251
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-43",
+      "path": "sdf/CAT/CAT-43.sdf",
+      "sha256": "860a61d79c3e804c9ddcaa4bfaac52b2e4a513c9d0fdcb18d24e15242beff640",
+      "bytes": 10157
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-44",
+      "path": "sdf/CAT/CAT-44.sdf",
+      "sha256": "c1b1cc4c4ac8c82d156524603e8f77ff2c45a7313719ea677e04ba7863c50f7b",
+      "bytes": 20661
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-45",
+      "path": "sdf/CAT/CAT-45.sdf",
+      "sha256": "c23092689561c440d53ab1c832538ceb9fd99c674422e27206d9e11e36db6671",
+      "bytes": 14180
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-46",
+      "path": "sdf/CAT/CAT-46.sdf",
+      "sha256": "a8c9ffe8bb6d23c0f129e33c9f773925e093f32601f64c6131c96382deb96ce5",
+      "bytes": 14048
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-47",
+      "path": "sdf/CAT/CAT-47.sdf",
+      "sha256": "7c42f5ca565ebfe1df3c569e93d7252295621e043238aa23ac3713ca5b165844",
+      "bytes": 13180
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-48",
+      "path": "sdf/CAT/CAT-48.sdf",
+      "sha256": "871075de72c11544ef2c60aa8b1f3e733c49e6b7dc5c5cfa63d2826727ec7540",
+      "bytes": 5728
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-49",
+      "path": "sdf/CAT/CAT-49.sdf",
+      "sha256": "b615f0fe30b2b3edb718a1915d4e553a388363c94f441b138f39ffb912ec02e8",
+      "bytes": 7097
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-5",
+      "path": "sdf/CAT/CAT-5.sdf",
+      "sha256": "7aff5d5227571d6757c6f42e07e00fd1f8cb79594824241b70d08d869915f930",
+      "bytes": 7853
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-50",
+      "path": "sdf/CAT/CAT-50.sdf",
+      "sha256": "79a4f52ac1791180d610ab5d7d630ec6f1a3df57b2599e70f34aaa512f83b989",
+      "bytes": 7109
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-51",
+      "path": "sdf/CAT/CAT-51.sdf",
+      "sha256": "a16d36a26d66b79956029fedfae0a58e988a59e07110cd34edfc8085d91d67e8",
+      "bytes": 8452
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-52",
+      "path": "sdf/CAT/CAT-52.sdf",
+      "sha256": "11f061d84da4bb97dfa69181beb175661c3b4e557468fcc731018d0aa4dee2c8",
+      "bytes": 5673
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-53",
+      "path": "sdf/CAT/CAT-53.sdf",
+      "sha256": "b013f6fd135d0a3f253cd277ae9b95c8732eba6976e94a54bf47b9ff8902e043",
+      "bytes": 4794
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-54",
+      "path": "sdf/CAT/CAT-54.sdf",
+      "sha256": "99a042387d4463150ca0ae7290798f6158f3cf3cc28e7ae4243d0b20e89de621",
+      "bytes": 6540
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-55",
+      "path": "sdf/CAT/CAT-55.sdf",
+      "sha256": "72047406dccd77257efde7bdf59713a534760bffd7694fefff084eee1b9ad7be",
+      "bytes": 6540
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-56",
+      "path": "sdf/CAT/CAT-56.sdf",
+      "sha256": "393aeb8888c4ef12a5ddf9ee36666c95e8a537207add0c8f73e261d28902b089",
+      "bytes": 4567
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-57",
+      "path": "sdf/CAT/CAT-57.sdf",
+      "sha256": "ed07559f687e94300fd928656bc8c4f07d46c06ef0e1e886571c7a5233dc9102",
+      "bytes": 7316
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-58",
+      "path": "sdf/CAT/CAT-58.sdf",
+      "sha256": "a8c4d8ad1a498a9ec246a5423f7039c681d4f955a65aa748261faabe369d2d46",
+      "bytes": 4467
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-59",
+      "path": "sdf/CAT/CAT-59.sdf",
+      "sha256": "b08583e5079305be454d5e4f90207c48b9e364b17fac3d197182185c0e0eb403",
+      "bytes": 5933
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-6",
+      "path": "sdf/CAT/CAT-6.sdf",
+      "sha256": "fc6c40eb0e5a546b41c092f6620a3cf76c1ec3b4e0ea15aad9ca061dd0943aa2",
+      "bytes": 8772
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-60",
+      "path": "sdf/CAT/CAT-60.sdf",
+      "sha256": "1eb0aea95936c417270a3925e3bfd6f044fbb0fc5bb2388f643c05b2d2252c27",
+      "bytes": 3075
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-61",
+      "path": "sdf/CAT/CAT-61.sdf",
+      "sha256": "044d3228e28969ba10e83f3357366d4c174e04c8d940c7362903503697ea4ffd",
+      "bytes": 7049
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-62",
+      "path": "sdf/CAT/CAT-62.sdf",
+      "sha256": "1e73277aec9bf8ef6cfe48b87d003052448c55d06e8775e1c7b88729ec447282",
+      "bytes": 7143
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-63",
+      "path": "sdf/CAT/CAT-63.sdf",
+      "sha256": "c261930f2f07eee0e1a2048276f2f3752c2f6e461fecda1bd5efb6a2a4d2254b",
+      "bytes": 13352
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-7",
+      "path": "sdf/CAT/CAT-7.sdf",
+      "sha256": "7376df6055865df342d91e5f917d3263f22a3d45f73bb926d9573159c2675ef5",
+      "bytes": 9380
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-8",
+      "path": "sdf/CAT/CAT-8.sdf",
+      "sha256": "ae8836ff4f65f5ff0eb33ffdea4081a1ba86e5f2f68b90a0d2536413230cf324",
+      "bytes": 5485
+    },
+    {
+      "kind": "CAT",
+      "name": "CAT-9",
+      "path": "sdf/CAT/CAT-9.sdf",
+      "sha256": "e0bfe42323793dbc967dd03eb744663b8ce03bd37e70ea318c8136e775b79e50",
+      "bytes": 11456
+    },
+    {
+      "kind": "SOL",
+      "name": "SOL-1",
+      "path": "sdf/SOL/SOL-1.sdf",
+      "sha256": "d9f25894994761b231647344224371f7eb883ee0625049f474cfebd4424c56a1",
+      "bytes": 646
+    },
+    {
+      "kind": "SOL",
+      "name": "SOL-2",
+      "path": "sdf/SOL/SOL-2.sdf",
+      "sha256": "5baf3eae5c6bbe044d247919ee26b3a2faa5d77b9274ddc7e911dee755662404",
+      "bytes": 2538
+    },
+    {
+      "kind": "SOL",
+      "name": "SOL-3",
+      "path": "sdf/SOL/SOL-3.sdf",
+      "sha256": "ecec39453f4f564ddaf84932586d642ce4baf8917f891d059269f245e83c54b7",
+      "bytes": 2971
+    },
+    {
+      "kind": "SOL",
+      "name": "SOL-4",
+      "path": "sdf/SOL/SOL-4.sdf",
+      "sha256": "47057498235f1f4f747aeecba2a628a8776fcde87112d8dc9c4b6cfb1451c3c1",
+      "bytes": 2782
+    },
+    {
+      "kind": "SOL",
+      "name": "SOL-5",
+      "path": "sdf/SOL/SOL-5.sdf",
+      "sha256": "40bda78364d7c334d70fa08c8365301442c94e8da3086abb06c723c26d85cc1d",
+      "bytes": 3157
+    },
+    {
+      "kind": "SOL",
+      "name": "SOL-6",
+      "path": "sdf/SOL/SOL-6.sdf",
+      "sha256": "7d9ea51cb77dd74b8d5d5f0e32c92c37bc235dbac8199d437e29a529e2860a96",
+      "bytes": 3058
+    },
+    {
+      "kind": "SOL",
+      "name": "SOL-8",
+      "path": "sdf/SOL/SOL-8.sdf",
+      "sha256": "e7db2ab1cdba7630c639825379f3aea9dea47eb5fea93726e54ec369c3ba9583",
+      "bytes": 1426
+    },
+    {
+      "kind": "SOL",
+      "name": "SOL-9",
+      "path": "sdf/SOL/SOL-9.sdf",
+      "sha256": "f9d12208890e7473c3445b64b0b0a38e85e3183e1f3a031035dee0bef6572736",
+      "bytes": 900
+    },
+    {
+      "kind": "PRO_R",
+      "name": "PRO_R-1",
+      "path": "sdf/PRO_R/PRO_R-1.sdf",
+      "sha256": "a6f84773da711ede9c1879e8b33a95781eef7f0390387c0fd3fec940b974066f",
+      "bytes": 2217
+    },
+    {
+      "kind": "PRO_R",
+      "name": "PRO_R-2",
+      "path": "sdf/PRO_R/PRO_R-2.sdf",
+      "sha256": "c1de26a4f58bfc3f8e2d4c61ccb827223a8092501bd484bed51ee14ba25ea4ba",
+      "bytes": 2831
+    },
+    {
+      "kind": "PRO_R",
+      "name": "PRO_R-3",
+      "path": "sdf/PRO_R/PRO_R-3.sdf",
+      "sha256": "e155ec38854e7126ef2249d79d45e95b493da9301c958f9ee5c7639248940b7b",
+      "bytes": 2477
+    },
+    {
+      "kind": "PRO_R",
+      "name": "PRO_R-4",
+      "path": "sdf/PRO_R/PRO_R-4.sdf",
+      "sha256": "b16399179077db77de53d43a957c85c47781127c0a171fa821067cdee65328c7",
+      "bytes": 2476
+    },
+    {
+      "kind": "PRO_S",
+      "name": "PRO_S-1",
+      "path": "sdf/PRO_S/PRO_S-1.sdf",
+      "sha256": "c98aeacf3a058d918b5b1dbf7f5b4d02f230561bfc8c4e601ffbb6bcfa057f31",
+      "bytes": 2216
+    },
+    {
+      "kind": "PRO_S",
+      "name": "PRO_S-2",
+      "path": "sdf/PRO_S/PRO_S-2.sdf",
+      "sha256": "4d435fca105dca454fb2a7ce2271a2848d4753fcf43a27793974ce4baee742bb",
+      "bytes": 2830
+    },
+    {
+      "kind": "PRO_S",
+      "name": "PRO_S-3",
+      "path": "sdf/PRO_S/PRO_S-3.sdf",
+      "sha256": "ece13efc93702788467b8ba643eacc349a331c8ec87a675fc731015065ff020e",
+      "bytes": 2476
+    },
+    {
+      "kind": "PRO_S",
+      "name": "PRO_S-4",
+      "path": "sdf/PRO_S/PRO_S-4.sdf",
+      "sha256": "3cb09f07705cadf9734664d893802d53bc94af029baa69b31636b444535590dd",
+      "bytes": 2475
+    },
+    {
+      "kind": "REA",
+      "name": "REA-1",
+      "path": "sdf/REA/REA-1.sdf",
+      "sha256": "e058526d95ef039cd1ea5855a95d73b75a0e71ae47630eb8069a05f7fd6fc838",
+      "bytes": 2036
+    },
+    {
+      "kind": "REA",
+      "name": "REA-11",
+      "path": "sdf/REA/REA-11.sdf",
+      "sha256": "df5fe905954c454d32e43b919da8dbda9adb027b301a4b72118c90d7f793d30e",
+      "bytes": 2294
+    },
+    {
+      "kind": "REA",
+      "name": "REA-13",
+      "path": "sdf/REA/REA-13.sdf",
+      "sha256": "9bd38a78b17c06c9bbf833c57d8e60207c3831263544672b17469c2fe5d3fb13",
+      "bytes": 4725
+    },
+    {
+      "kind": "REA",
+      "name": "REA-14",
+      "path": "sdf/REA/REA-14.sdf",
+      "sha256": "b1910e08134e621fb9d96a0028a84a1193ff2606ec8fd72e7854880035b5c9a3",
+      "bytes": 3165
+    },
+    {
+      "kind": "REA",
+      "name": "REA-16",
+      "path": "sdf/REA/REA-16.sdf",
+      "sha256": "16f1c7cd2160753dbef3c0f62f265cdda54e1bedf4ee7e37994b6d74c67bb9ee",
+      "bytes": 3945
+    },
+    {
+      "kind": "REA",
+      "name": "REA-17",
+      "path": "sdf/REA/REA-17.sdf",
+      "sha256": "9387f1863b41e17b1b815be759e365c6e79ce52794f6b5917daf24a96eafb291",
+      "bytes": 2554
+    },
+    {
+      "kind": "REA",
+      "name": "REA-18",
+      "path": "sdf/REA/REA-18.sdf",
+      "sha256": "723120a41487382d0089dc601d4533c84878ec15acd4355686108de6473b1936",
+      "bytes": 3074
+    },
+    {
+      "kind": "REA",
+      "name": "REA-19",
+      "path": "sdf/REA/REA-19.sdf",
+      "sha256": "946aa6751a652d2eb9c4a50904bbb170b403cbcde17f164461c8c8c308437f6c",
+      "bytes": 2653
+    },
+    {
+      "kind": "REA",
+      "name": "REA-2",
+      "path": "sdf/REA/REA-2.sdf",
+      "sha256": "809dd7042500ed6274c86d0024dc0b93b4a77856f2e3fa677ce1968a315a0ca3",
+      "bytes": 2650
+    },
+    {
+      "kind": "REA",
+      "name": "REA-3",
+      "path": "sdf/REA/REA-3.sdf",
+      "sha256": "99a9e0a11fc3584f50f6f360809ab92d221180533c1dd0b8c976c73c761f9f33",
+      "bytes": 2296
+    },
+    {
+      "kind": "REA",
+      "name": "REA-4",
+      "path": "sdf/REA/REA-4.sdf",
+      "sha256": "0df8d48f6ee783d8a264fa7a57a19f01626d5ec70e26229c3d2c2d11f96f7f87",
+      "bytes": 2295
+    }
+  ]
+}

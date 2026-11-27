@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "dataset_rows": 478,
+  "batch0_rows": 408,
+  "extra_batch1_rows": 70,
+  "sdf_files_verified": 87,
+  "ddg_conversion_max_abs_error": 2.220446049250313e-16,
+  "dataset_targets": [
+    "ddg",
+    "ee"
+  ],
+  "splits_per_target": 9,
+  "baseline_model_verification": {
+    "models_verified": 405,
+    "maximum_test_rmse_difference": 1.3877787807814457e-16,
+    "primary_maximum_prediction_difference": 4.440892098500626e-16,
+    "status": "passed",
+    "note": "使用配套的 BATCH=0 输入快照验证，保留原模型数值。"
+  },
+  "current_workflow": {
+    "model": "xgb",
+    "descriptor": "rdkit_xtb_acsf",
+    "optuna_trials": 400,
+    "trained_splits": 9,
+    "extra_predictions": 70,
+    "shap_analysis": "completed",
+    "complete_model_comparison": false
+  },
+  "search_space_smoke_test": "grid and Optuna both respected custom range; original grid ranges equal",
+  "batch_guard_negative_checks": "rejected BATCH=1, fractional batches, and empty data",
+  "cleaning_regeneration": "all numerical values and structures matched",
+  "syntax": "passed"
+}

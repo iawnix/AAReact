@@ -4,47 +4,33 @@ set -euo pipefail
 TRAIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${TRAIN_DIR}/.." && pwd)"
 PYTHON="${PYTHON:-/home/iaw/soft/conda/2024.06.1/envs/python3.12/bin/python}"
+source "${PROJECT_ROOT}/config/scripts/common.sh"
 
-# Workflow controls. Edit these values here instead of passing CLI arguments.
-TARGETS=("ddg")
-HYPER_SPLIT_NAME="seed_1_test_0-2"
-SEARCH_METHODS=("optuna")
-SEEDS=(1 12 42)
-TEST_SIZES=(0.15 0.2 0.3)
-MODELS=("lgb" "xgb" "rf")
-DESCRIPTORS=(
-  "rdkit"
-  "xtb"
-  "soap"
-  "acsf"
-  "rdkit_soap"
-  "soap_xtb"
-  "rdkit_xtb"
-  "soap_acsf"
-  "acsf_xtb"
-  "rdkit_acsf"
-  "rdkit_soap_xtb"
-  "rdkit_soap_acsf"
-  "rdkit_xtb_acsf"
-  "soap_xtb_acsf"
-  "rdkit_soap_xtb_acsf"
-)
+# All workflow controls come from config/active_experiment.toml.
+ACTIVE_CONFIG="${ACTIVE_CONFIG:-${PROJECT_ROOT}/config/active_experiment.toml}"
+READER="${PROJECT_ROOT}/config/scripts/experiment_config.py"
+mapfile -t TARGETS < <("${PYTHON}" "${READER}" --config "${ACTIVE_CONFIG}" --field targets)
+mapfile -t SEARCH_METHODS < <("${PYTHON}" "${READER}" --config "${ACTIVE_CONFIG}" --field train_methods)
+mapfile -t SEEDS < <("${PYTHON}" "${READER}" --config "${ACTIVE_CONFIG}" --field seeds)
+mapfile -t TEST_SIZES < <("${PYTHON}" "${READER}" --config "${ACTIVE_CONFIG}" --field test_sizes)
+mapfile -t MODELS < <("${PYTHON}" "${READER}" --config "${ACTIVE_CONFIG}" --field models)
+mapfile -t DESCRIPTORS < <("${PYTHON}" "${READER}" --config "${ACTIVE_CONFIG}" --field descriptors)
+HYPER_SPLIT_NAME="$(${PYTHON} "${READER}" --config "${ACTIVE_CONFIG}" --field reference_split)"
 
-fail() {
-  printf '[FAIL] %s\n' "$*" >&2
-}
+TARGET_FILTER="${TARGET_FILTER:-}"
+SEARCH_FILTER="${SEARCH_FILTER:-}"
+MODEL_FILTER="${MODEL_FILTER:-}"
+DESCRIPTOR_FILTER="${DESCRIPTOR_FILTER:-}"
 
-info() {
-  printf '[INFO] %s\n' "$*"
-}
-
-ok() {
-  printf '[OK] %s\n' "$*"
+selected_or_all() {
+  local value="$1"
+  local filter="$2"
+  [[ -z "${filter}" || "${value}" == "${filter}" ]]
 }
 
 setup_logging() {
   RUN_ID="${RUN_ID:-$(date +%Y%m%d_%H%M%S)}"
-  LOG_DIR="${LOG_DIR:-${TRAIN_DIR}/logs/Data_All}"
+  LOG_DIR="${LOG_DIR:-${LOG_ROOT}}"
   RUN_LOG="${RUN_LOG:-${LOG_DIR}/train_${RUN_ID}.log}"
   mkdir -p "$(dirname "${RUN_LOG}")"
   exec > >(tee -a "${RUN_LOG}") 2>&1
@@ -54,7 +40,7 @@ finish() {
   local status=$?
   if [ "${status}" -eq 0 ]; then
     ok "Train log saved: ${RUN_LOG}"
-    ok "Extract metrics with: ${TRAIN_DIR}/2_extract_train_model_metric.sh ${RUN_LOG} ${TRAIN_DIR}/analysis/Data_All/train_metrics/training_metrics_${RUN_ID}.csv"
+    ok "Extract metrics with: ${TRAIN_DIR}/2_extract_train_model_metric.sh ${RUN_LOG} ${ANALYSIS_ROOT}/train_metrics/training_metrics_${RUN_ID}.csv"
   else
     fail "Training workflow failed with status ${status}. Log saved: ${RUN_LOG}"
   fi
@@ -66,12 +52,26 @@ split_name_for() {
   printf 'seed_%s_test_%s' "${seed}" "${test_size//./-}"
 }
 
+check_training_batches() {
+  local batch_file="$1"
+  "${PYTHON}" - "${batch_file}" <<'PY'
+import pickle
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+values = pickle.loads(path.read_bytes())
+unique = sorted({float(value) for value in values})
+if unique != [0]:
+    raise SystemExit(f"Training data must contain only BATCH=0: {path} -> {unique}")
+PY
+}
+
 setup_logging
 trap finish EXIT
 
 if [ "$#" -gt 0 ]; then
-  fail "This script is controlled by variables inside the script, not by CLI arguments."
-  fail "Edit TARGETS, HYPER_SPLIT_NAME, SEARCH_METHODS, SEEDS, TEST_SIZES, MODELS, or DESCRIPTORS in ${BASH_SOURCE[0]}."
+  fail "Edit config/active_experiment.toml to configure training."
   exit 2
 fi
 
@@ -84,11 +84,13 @@ printf '  train_seeds: %s\n' "${SEEDS[*]}"
 printf '  train_test_sizes: %s\n' "${TEST_SIZES[*]}"
 printf '  models: %s\n' "${MODELS[*]}"
 printf '  descriptors: %s\n' "${DESCRIPTORS[*]}"
-printf '  config_root: %s\n' "${PROJECT_ROOT}/config/train"
+printf '  config_root: %s\n' "${GENERATED_CONFIG_ROOT}/train"
+printf '  active_config: %s\n' "${ACTIVE_CONFIG}"
 printf '  log: %s\n' "${RUN_LOG}"
 
 total_runs=0
 for target in "${TARGETS[@]}"; do
+  selected_or_all "${target}" "${TARGET_FILTER}" || continue
   case "${target}" in
     ddg|ee)
       ;;
@@ -99,6 +101,7 @@ for target in "${TARGETS[@]}"; do
   esac
 
   for search_method in "${SEARCH_METHODS[@]}"; do
+    selected_or_all "${search_method}" "${SEARCH_FILTER}" || continue
     case "${search_method}" in
       grid|optuna)
         ;;
@@ -111,7 +114,7 @@ for target in "${TARGETS[@]}"; do
     for seed in "${SEEDS[@]}"; do
       for test_size in "${TEST_SIZES[@]}"; do
         train_split_name="$(split_name_for "${seed}" "${test_size}")"
-        config_dir="${PROJECT_ROOT}/config/train/${target}/hyper_${HYPER_SPLIT_NAME}/search_${search_method}/${train_split_name}"
+        config_dir="${GENERATED_CONFIG_ROOT}/train/${target}/hyper_${HYPER_SPLIT_NAME}/search_${search_method}/${train_split_name}"
 
         if [ ! -d "${config_dir}" ]; then
           fail "Train config split does not exist: ${config_dir}"
@@ -120,12 +123,15 @@ for target in "${TARGETS[@]}"; do
         fi
 
         for model in "${MODELS[@]}"; do
+          selected_or_all "${model}" "${MODEL_FILTER}" || continue
           for desc_type in "${DESCRIPTORS[@]}"; do
+            selected_or_all "${desc_type}" "${DESCRIPTOR_FILTER}" || continue
             config_fp="${config_dir}/train_ml_${model}_${desc_type}.toml"
             if [ ! -f "${config_fp}" ]; then
               fail "Missing train config: ${config_fp}"
               exit 1
             fi
+            check_training_batches "${DATASET_ROOT}/3_data_for_train/${target}/${train_split_name}/${desc_type}/train_test_data_batch.pkl"
 
             info "Train target=${target} hyper=${HYPER_SPLIT_NAME} search=${search_method} split=${train_split_name} model=${model} descriptor=${desc_type}"
             "${PYTHON}" "${PROJECT_ROOT}/src/AHO_train.py" \
@@ -141,4 +147,8 @@ for target in "${TARGETS[@]}"; do
   done
 done
 
+if [[ "${total_runs}" -eq 0 ]]; then
+  fail "No configured tasks matched the filters."
+  exit 1
+fi
 ok "Finished ${total_runs} training runs."

@@ -1,0 +1,50 @@
+# 当前唯一实验配置；训练入口和数据生成入口都从这里读取。
+[dataset]
+root = "DataSet"
+source_csv = "data/full_data_478.csv"
+train_batches = [0]
+extra_batches = [1]
+targets = ["ddg", "ee"]
+
+[splits]
+seeds = [1, 12, 42]
+test_sizes = [0.15, 0.2, 0.3]
+primary_seed = 1
+primary_test_size = 0.2
+
+[hyper]
+reference_seed = 1
+reference_test_size = 0.2
+methods = ["optuna"]
+cv = 5
+n_trials = 400
+n_startup_trials = 20
+objective_std_penalty = 0.1
+train_gap_penalty = 0.0
+
+[train]
+n_cpu = 5
+targets = ["ddg"]
+search_methods = ["optuna"]
+models = ["lgb", "xgb", "rf"]
+descriptors = ["rdkit", "xtb", "soap", "acsf", "rdkit_soap", "soap_xtb", "rdkit_xtb", "soap_acsf", "acsf_xtb", "rdkit_acsf", "rdkit_soap_xtb", "rdkit_soap_acsf", "rdkit_xtb_acsf", "soap_xtb_acsf", "rdkit_soap_xtb_acsf"]
+
+[paths]
+generated_config_root = "config/generated"
+run_root = "train/runs/DataSet"
+analysis_root = "train/analysis/DataSet"
+prediction_root = "train/predictions/DataSet"
+log_root = "train/logs/DataSet"
+
+# 主模型身份明确配置，不自动用测试集分数覆盖。
+[primary]
+target = "ddg"
+method = "optuna"
+model = "xgb"
+descriptor = "rdkit_xtb_acsf"
+
+[features]
+rdkit_k = 256
+soap_k = 256
+acsf_k = 128
+zero_std_atol = 1e-8

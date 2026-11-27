@@ -1,0 +1,66 @@
+{
+  "source": "/home/iaw/DATA2/AAReact/DataSet/raw/2026-11-27-478.csv",
+  "canonical": "/home/iaw/DATA2/AAReact/DataSet/data/full_data_478.csv",
+  "rows": 478,
+  "unique_data_id": 478,
+  "batch_counts": {
+    "0": 408,
+    "1": 70
+  },
+  "rea_counts": {
+    "REA-1": 102,
+    "REA-11": 10,
+    "REA-13": 10,
+    "REA-14": 10,
+    "REA-16": 10,
+    "REA-17": 10,
+    "REA-18": 10,
+    "REA-19": 10,
+    "REA-2": 102,
+    "REA-3": 102,
+    "REA-4": 102
+  },
+  "missing_counts": {
+    "DATA_ID": 0,
+    "CAT_NAME": 0,
+    "SOL_NAME": 0,
+    "PRO_R_NAME": 70,
+    "PRO_S_NAME": 70,
+    "REA_NAME": 0,
+    "CAT_SMI": 0,
+    "SOL_SMI": 0,
+    "PRO_R_SMI": 0,
+    "PRO_S_SMI": 0,
+    "REA_SMI": 0,
+    "REA_SMI_SOURCE": 0,
+    "TEMP": 0,
+    "PRESSURE": 0,
+    "EE": 0,
+    "DDG": 0,
+    "DDG_RAW": 70,
+    "DDG_DERIVED": 0,
+    "DDG_SOURCE": 0,
+    "CONV": 70,
+    "CONV_RAW": 70,
+    "CONV_SOURCE": 0,
+    "BATCH": 0,
+    "SOURCE_FILE": 0
+  },
+  "ddg_source_counts": {
+    "measured": 408,
+    "derived_from_EE": 70
+  },
+  "conv_source_counts": {
+    "measured": 408,
+    "missing": 70
+  },
+  "smiles_backfilled_counts": {
+    "CAT_SMI": 70,
+    "SOL_SMI": 70,
+    "PRO_R_SMI": 70,
+    "PRO_S_SMI": 70,
+    "REA_SMI": 70
+  },
+  "measured_ddg_vs_ee_derived_max_abs_diff": 4.951226095784023e-10,
+  "ddg_formula": "DDG = 2 * 0.001987 * (TEMP + 273.15) * atanh(EE)"
+}

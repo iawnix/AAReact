@@ -1,0 +1,25 @@
+# hyper_split_name = "seed_1_test_0-2"
+# search_method = "optuna"
+# train_split_name = "seed_12_test_0-2"
+[Train]
+target = "ddg"
+data_x = "/home/iaw/DATA2/AAReact/train/runs/baseline/inputs/ddg/seed_12_test_0-2/soap_xtb_acsf/train_test_data_x.npy"
+data_y = "/home/iaw/DATA2/AAReact/train/runs/baseline/inputs/ddg/seed_12_test_0-2/soap_xtb_acsf/train_test_data_y.npy"
+x_label = "/home/iaw/DATA2/AAReact/train/runs/baseline/inputs/ddg/seed_12_test_0-2/soap_xtb_acsf/train_test_x_label.pkl"
+data_class = "/home/iaw/DATA2/AAReact/train/runs/baseline/inputs/ddg/seed_12_test_0-2/soap_xtb_acsf/train_test_data_class.pkl"
+seed = 12
+test_size = 0.2
+model_save = "/home/iaw/DATA2/AAReact/train/runs/baseline/models/ddg/hyper_seed_1_test_0-2/search_optuna/seed_12_test_0-2/xgb_soap_xtb_acsf.pkl"
+n_cpu = 5
+
+[Model]
+model_type = "xgb"
+n_estimators = 180
+learning_rate = 0.07153285164087025
+max_depth = 7
+min_child_weight = 8
+subsample = 0.8548158292436083
+colsample_bytree = 0.5193520139011889
+reg_alpha = 1.2990435979401204e-05
+reg_lambda = 0.0053257470142674
+gamma = 0.006661880933757549

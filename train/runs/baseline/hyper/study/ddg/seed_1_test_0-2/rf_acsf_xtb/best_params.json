@@ -1,0 +1,9 @@
+{
+  "n_estimators": 800,
+  "max_depth": 30,
+  "min_samples_split": 5,
+  "min_samples_leaf": 1,
+  "max_features": 0.30043897310686934,
+  "ccp_alpha": 9.430069225927532e-05,
+  "bootstrap": false
+}

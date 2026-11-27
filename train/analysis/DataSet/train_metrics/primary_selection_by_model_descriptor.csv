@@ -1,0 +1,2 @@
+primary_rank,target,hyper_split,search_method,split,seed,test_size,model,descriptor,descriptor_family,RMSE_test,MAE_test,R2_test,Spearmanr_test,RMSE_train,RMSE_gap
+1,ddg,seed_1_test_0-2,optuna,seed_1_test_0-2,1,0.2,xgb,rdkit_xtb_acsf,all,0.2120900331150479,0.1461387329830892,0.945939527899559,0.9434703583983632,0.0676178188715094,0.1444722142435385

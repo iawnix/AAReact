@@ -1,0 +1,16 @@
+{
+  "method": "optuna",
+  "metric": "rmse",
+  "cv": 5,
+  "shuffle_cv": true,
+  "n_trials": 400,
+  "n_startup_trials": 20,
+  "objective_std_penalty": 0.1,
+  "train_gap_penalty": 0.0,
+  "best_objective": 0.442424413615229,
+  "best_cv_mean": 0.43272895419094093,
+  "best_cv_std": 0.09695459424288054,
+  "best_train_mean": 0.16211901053154784,
+  "best_train_cv_gap": 0.27060994365939306,
+  "best_trial_number": 354
+}

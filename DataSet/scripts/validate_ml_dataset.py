@@ -648,8 +648,8 @@ def validate_cross_dataset_consistency(dataset_results: list[dict[str, Any]]) ->
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Validate AAReact ML datasets generated under Data_All/3_data_for_train.")
-    parser.add_argument("--base", type=Path, default=Path(__file__).resolve().parents[1] / "Data_All")
+    parser = argparse.ArgumentParser(description="Validate AAReact ML datasets generated under DataSet/3_data_for_train.")
+    parser.add_argument("--base", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--target", choices=["ee", "ddg"], required=True)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--test-size", type=float, default=0.2)
@@ -694,7 +694,7 @@ def main() -> None:
     args = parse_args()
     split_name = args.split_name or split_tag(args.seed, args.test_size)
     source_ddg = None
-    source_csv = args.source_csv or (args.base / "full_data_436-20260723.csv")
+    source_csv = args.source_csv or (args.base / "data" / "full_data_478.csv")
     source_reaction_keys = load_source_reaction_key_map(source_csv)
     validation_warnings: list[str] = []
     validation_warnings.extend(

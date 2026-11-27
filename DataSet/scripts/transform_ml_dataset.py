@@ -23,7 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Apply saved feature selectors to new test/extra rows without refitting feature selection."
     )
-    parser.add_argument("--base", type=Path, default=Path("/home/iaw/DATA2/AAReact/DataSet/Data_All"))
+    parser.add_argument("--base", type=Path, default=PROJECT_ROOT / "DataSet")
     parser.add_argument("--target", choices=["ee", "ddg"], required=True)
     parser.add_argument("--split-name", default="seed_1_test_0-2")
     parser.add_argument("--raw-feature-dir", type=Path, default=None)

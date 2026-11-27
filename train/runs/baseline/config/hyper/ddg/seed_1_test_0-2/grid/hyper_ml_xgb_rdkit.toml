@@ -1,0 +1,26 @@
+[Hyper]
+target = "ddg"
+data_x = "/home/iaw/DATA2/AAReact/train/runs/baseline/inputs/ddg/seed_1_test_0-2/rdkit/train_test_data_x.npy"
+data_y = "/home/iaw/DATA2/AAReact/train/runs/baseline/inputs/ddg/seed_1_test_0-2/rdkit/train_test_data_y.npy"
+x_label = "/home/iaw/DATA2/AAReact/train/runs/baseline/inputs/ddg/seed_1_test_0-2/rdkit/train_test_x_label.pkl"
+data_class = "/home/iaw/DATA2/AAReact/train/runs/baseline/inputs/ddg/seed_1_test_0-2/rdkit/train_test_data_class.pkl"
+seed = 1
+test_size = 0.2
+cv = 5
+n_cpu = 5
+
+[Search]
+method = "grid"
+metric = "rmse"
+cv = 5
+shuffle_cv = true
+n_trials = 400
+n_startup_trials = 20
+objective_std_penalty = 0.1
+train_gap_penalty = 0.0
+study_dir = ""
+
+[Model]
+name = "xgb"
+n_cpu = 5
+params_save = "/home/iaw/DATA2/AAReact/train/runs/baseline/hyper/logs/grid/xgb_rdkit_ddg_seed_1_test_0-2_cv_5_hyper.log"

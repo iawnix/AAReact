@@ -35,6 +35,17 @@ def Parm() -> Namespace:
     return args
 
 
+def require_training_batch(data_x_path: str) -> None:
+    import pickle
+    import numpy as np
+    path = Path(data_x_path.replace("_data_x.npy", "_data_batch.pkl"))
+    if not path.exists():
+        raise ValueError(f"Missing training batch metadata: {path}")
+    values = np.asarray(pickle.loads(path.read_bytes()), dtype=float)
+    if not values.size or not np.all(values == 0):
+        raise ValueError(f"Training/hyper search requires BATCH=0 only: {path}")
+
+
 def main() -> None:
     
     myp = Parm()
@@ -45,6 +56,7 @@ def main() -> None:
             config_fp = myp.model_config
             trian_config = init_config_from_train_toml(config_fp) 
             target = normalize_target(trian_config.Train.target)
+            require_training_batch(trian_config.Train.data_x)
 
             # split data
             data_x, data_y, x_label, data_class = load_data(
@@ -107,6 +119,7 @@ def main() -> None:
         config_fp = myp.model_config
         hyper_config = init_config_from_hyper_toml(config_fp) 
         target = normalize_target(hyper_config.Hyper.target)
+        require_training_batch(hyper_config.Hyper.data_x)
         print("Info[iaw]:> Start hyper model: {}, target: {}, search: {}".format(
             hyper_config.Model_type, target, hyper_config.Search.method
         ))
@@ -125,6 +138,7 @@ def main() -> None:
                        , seed = hyper_config.Hyper.seed
                        , test_size = hyper_config.Hyper.test_size)
             best_params, search_summary = search_params(
+                space_file = hyper_config.Search.space_file or None,
                 model_name = hyper_config.Model_type, 
                 X_train = X_train, 
                 y_train = y_train,

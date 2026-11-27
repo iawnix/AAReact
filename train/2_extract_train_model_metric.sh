@@ -3,8 +3,22 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-train_log="${1:-${SCRIPT_DIR}/train.log}"
-train_metric="${2:-${SCRIPT_DIR}/analysis/Data_All/train_metrics/training_metrics.csv}"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+PYTHON="${PYTHON:-/home/iaw/soft/conda/2024.06.1/envs/python3.12/bin/python}"
+source "${PROJECT_ROOT}/config/scripts/common.sh"
+train_log="${1:-}"
+if [[ -z "${train_log}" ]]; then
+  train_log="$("${PYTHON}" - "${LOG_ROOT}" <<'PYC'
+from pathlib import Path
+import sys
+paths = list(Path(sys.argv[1]).glob("train_*.log"))
+if not paths:
+    raise SystemExit("No training log available")
+print(max(paths, key=lambda p: p.stat().st_mtime))
+PYC
+)"
+fi
+train_metric="${2:-${ANALYSIS_ROOT}/train_metrics/training_metrics.csv}"
 
 if [ ! -f "${train_log}" ]; then
   printf '[FAIL] Train log does not exist: %s\n' "${train_log}" >&2
