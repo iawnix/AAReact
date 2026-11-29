@@ -52,7 +52,7 @@
 模型默认预测目标为 **DDG**（同时支持 `EE`）。原始 `ee` 定义为 `(R - S) / (R + S)`，数据集采用如下热力学换算关系（`R = 0.001987 kcal/(mol·K)`）：
 
 $$
-\Delta\Delta G^{\ddagger} = \Delta G_{S}^{\ddagger} - \Delta G_{R}^{\ddagger} = R(T + 273.15)\ln\frac{1 + \mathrm{ee}}{1 - \mathrm{ee}} = 2R(T + 273.15)\operatorname{atanh}(\mathrm{ee})
+\Delta\Delta G^{\ddagger} = \Delta G_{S}^{\ddagger} - \Delta G_{R}^{\ddagger} = R(T + 273.15)\ln\frac{1 + \mathrm{ee}}{1 - \mathrm{ee}} = 2R(T + 273.15)\,\mathrm{atanh}(\mathrm{ee})
 $$
 
 $$
