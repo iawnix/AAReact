@@ -1,6 +1,6 @@
 # AAReact
 
-> **面向不对称氢化反应的立体选择性（$\Delta\Delta G^\ddagger$ / $\text{ee}$）机器学习建模、多模态分子表征与可解释性分析框架**
+> **面向不对称氢化反应的立体选择性（ΔΔG‡ / ee）机器学习建模、多模态分子表征与可解释性分析框架**
 
 `Python 3.12` · `478 反应记录` · `4 类多模态描述符 × 15 组合` · `405 模型全量基准` · `Optuna + SHAP`
 
@@ -24,14 +24,14 @@
 
 ## 项目简介
 
-**AAReact** 针对手性过渡金属催化剂（Ru / Rh / Ir / Co / Ni 配合物）催化的 $\alpha,\beta$-不饱和羧酸不对称氢化反应，构建了端到端、配置驱动、完全可复现的机器学习工作流，用于预测反应对映选择性自由能差 **DDG（$\Delta\Delta G^\ddagger$，kcal/mol）** 与对映体过量值 **EE（$\text{ee}$）**。
+**AAReact** 针对手性过渡金属催化剂（Ru / Rh / Ir / Co / Ni 配合物）催化的 α,β-不饱和羧酸不对称氢化反应，构建了端到端、配置驱动、完全可复现的机器学习工作流，用于预测反应对映选择性自由能差 **DDG（ΔΔG‡，kcal/mol）** 与对映体过量值 **EE（ee）**。
 
 核心设计原则：
 
 - **单一权威数据源**：全项目只维护 `DataSet/` 一套 478 条清洗数据与 87 个三维分子结构，避免多版本目录漂移。
 - **配置集中驱动**：由 [`config/active_experiment.toml`](config/active_experiment.toml) 统一管理目标、划分、描述符、模型、超参搜索、主模型身份与输出路径，支持 `ACTIVE_CONFIG` 实验隔离。
 - **严格的训练/外推隔离**：`BATCH=0`（408 条）用于固定多划分训练与测试，`BATCH=1`（70 条、7 种未见底物）仅用于额外预测，不进入训练、特征筛选或调参。
-- **可复现与可解释**：完整基准 405 个模型已逐一核验（测试 RMSE 最大差异 $< 10^{-15}$），并内置主模型回归诊断、符号准确率（*R*/*S* 构型判断）与 SHAP 分子角色/描述符来源归因。
+- **可复现与可解释**：完整基准 405 个模型已逐一核验（测试 RMSE 最大差异 `< 1e-15`），并内置主模型回归诊断、符号准确率（*R*/*S* 构型判断）与 SHAP 分子角色/描述符来源归因。
 
 ---
 
@@ -47,13 +47,17 @@
 - **分子结构库（`DataSet/sdf/`）**：共 87 个三维 SDF 结构，涵盖 **60 种催化剂（`CAT`）**、**11 种底物（`REA`）**、**8 种溶剂（`SOL`）** 以及 4 组基准产物对（`PRO_R` / `PRO_S`）。
 - **反应条件与目标范围**：温度 `TEMP` 为 `40–60 °C`，压力 `PRESSURE` 为 `5–100`；`DDG` 范围为 `-2.77` 至 `+2.20 kcal/mol`，`EE` 范围为 `-0.97` 至 `+0.93`。
 
-### 2. $\Delta\Delta G^\ddagger$ 与 $\text{ee}$ 换算约定
+### 2. ΔΔG‡ 与 ee 换算约定
 
-模型默认预测目标为 **DDG**（同时支持 `EE`）。原始 $\text{ee}$ 定义为 $(R - S)/(R + S)$，数据集采用如下热力学换算关系（$R = 0.001987\ \text{kcal}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$）：
+模型默认预测目标为 **DDG**（同时支持 `EE`）。原始 `ee` 定义为 `(R - S) / (R + S)`，数据集采用如下热力学换算关系（`R = 0.001987 kcal/(mol·K)`）：
 
-$$\Delta\Delta G^\ddagger = \Delta G_S^\ddagger - \Delta G_R^\ddagger = R\,(T + 273.15)\ln\frac{1+\text{ee}}{1-\text{ee}} = 2R\,(T + 273.15)\operatorname{atanh}(\text{ee})$$
+$$
+\Delta\Delta G^{\ddagger} = \Delta G_{S}^{\ddagger} - \Delta G_{R}^{\ddagger} = R(T + 273.15)\ln\frac{1 + \mathrm{ee}}{1 - \mathrm{ee}} = 2R(T + 273.15)\operatorname{atanh}(\mathrm{ee})
+$$
 
-$$\text{ee} = \tanh\left(\frac{\Delta\Delta G^\ddagger}{2R\,(T + 273.15)}\right)$$
+$$
+\mathrm{ee} = \tanh\left(\frac{\Delta\Delta G^{\ddagger}}{2R(T + 273.15)}\right)
+$$
 
 正值 `DDG` / `EE` 对应 **R-型为主**，负值对应 **S-型为主**；全表 478 条记录公式核验无反向符号冲突。
 
@@ -106,7 +110,7 @@ $$\text{ee} = \tanh\left(\frac{\Delta\Delta G^\ddagger}{2R\,(T + 273.15)}\right)
 
 ### 2. 主模型与基准指标摘要（目标：`DDG`，单位：`kcal/mol`）
 
-| 实验 / 模型 | 划分范围 | Test RMSE | Test MAE | Test $R^2$ | 非零符号准确率（*R*/*S*） |
+| 实验 / 模型 | 划分范围 | Test RMSE | Test MAE | Test R² | 非零符号准确率（*R*/*S*） |
 |---|---|---:|---:|---:|---:|
 | **Baseline 主模型** `XGB@RDKit+xTB+ACSF`（443 维） | 主划分 `seed=1, test=0.2`（82 条） | **0.2184** | **0.1514** | **0.9427** | **88.7%**（63/71） |
 | Baseline `XGB@RDKit+xTB+ACSF`（9 划分均值 ± 标准差） | 9 划分（3 seed × 3 test_size） | 0.3030 ± 0.1193 | 0.1815 ± 0.0473 | 0.8661 ± 0.1111 | — |
