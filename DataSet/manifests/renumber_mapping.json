@@ -1,0 +1,47 @@
+{
+  "description": "Unified contiguous renumbering of CAT_NAME (CAT-1..CAT-60) and REA_NAME (REA-1..REA-11) across the 478-reaction dataset.",
+  "summary": {
+    "total_reactions": 478,
+    "total_catalysts": 60,
+    "total_substrates": 11,
+    "cat_renamed_entities": 24,
+    "cat_renamed_reactions": 107,
+    "rea_renamed_entities": 7,
+    "rea_renamed_reactions": 70
+  },
+  "CAT_NAME": {
+    "CAT-40": "CAT-38",
+    "CAT-41": "CAT-39",
+    "CAT-42": "CAT-40",
+    "CAT-43": "CAT-41",
+    "CAT-44": "CAT-42",
+    "CAT-45": "CAT-43",
+    "CAT-46": "CAT-44",
+    "CAT-47": "CAT-45",
+    "CAT-48": "CAT-46",
+    "CAT-49": "CAT-47",
+    "CAT-50": "CAT-48",
+    "CAT-51": "CAT-49",
+    "CAT-52": "CAT-50",
+    "CAT-53": "CAT-51",
+    "CAT-54": "CAT-52",
+    "CAT-55": "CAT-53",
+    "CAT-56": "CAT-54",
+    "CAT-57": "CAT-55",
+    "CAT-58": "CAT-56",
+    "CAT-59": "CAT-57",
+    "CAT-60": "CAT-58",
+    "CAT-61": "CAT-59",
+    "CAT-62": "CAT-60",
+    "CAT-63": "CAT-22"
+  },
+  "REA_NAME": {
+    "REA-11": "REA-5",
+    "REA-13": "REA-6",
+    "REA-14": "REA-7",
+    "REA-16": "REA-8",
+    "REA-17": "REA-9",
+    "REA-18": "REA-10",
+    "REA-19": "REA-11"
+  }
+}

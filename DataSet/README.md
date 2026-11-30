@@ -9,7 +9,7 @@
 | 0 | 408 | 固定训练/测试基准 | 实测 | 实测 |
 | 1 | 70 | 额外预测集（7 种新反应底物） | 由 EE 换算 | 缺失 |
 
-BATCH=1 包含 `REA-11、REA-13、REA-14、REA-16、REA-17、REA-18、REA-19`，每种 10 条；当前输入不包含 REA-12 和 REA-15。
+BATCH=1 包含 `REA-5` ~ `REA-11`，每种 10 条；全集催化剂与底物分别采用连续编号 `CAT-1` ~ `CAT-60` 与 `REA-1` ~ `REA-11`（新旧编号对照见 `manifests/renumber_mapping.json`）。
 
 ## DDG 和数据来源
 
