@@ -9,3 +9,4 @@ train/.cache/
 train/.mplconfig/
 train/logs/*/
 src/util/logs/
+Paper/
