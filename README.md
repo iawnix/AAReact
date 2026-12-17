@@ -49,21 +49,21 @@
 
 ### 2. ΔΔG‡ 与 ee 换算约定
 
-模型默认预测目标为 **DDG**（同时支持 `EE`）。原始 `ee` 定义为 `(R - S) / (R + S)`，数据集采用如下热力学换算关系（`R = 0.001987 kcal/(mol·K)`）：
+模型默认预测目标为 **DDG**（同时支持 `EE`）。原始 `ee` 定义为 `(S - R) / (S + R)`，数据集采用如下热力学换算关系（`R = 0.001987 kcal/(mol·K)`）：
 
 $$
-\Delta\Delta G^{\ddagger} = \Delta G_{S}^{\ddagger} - \Delta G_{R}^{\ddagger} = R(T + 273.15)\ln\frac{1 + \mathrm{ee}}{1 - \mathrm{ee}} = 2R(T + 273.15)\,\mathrm{atanh}(\mathrm{ee})
+\Delta\Delta G^{\ddagger} = \Delta G_{R}^{\ddagger} - \Delta G_{S}^{\ddagger} = R(T + 273.15)\ln\frac{1 + \mathrm{ee}}{1 - \mathrm{ee}} = 2R(T + 273.15)\,\mathrm{atanh}(\mathrm{ee})
 $$
 
 $$
 \mathrm{ee} = \tanh\left(\frac{\Delta\Delta G^{\ddagger}}{2R(T + 273.15)}\right)
 $$
 
-正值 `DDG` / `EE` 对应 **R-型为主**，负值对应 **S-型为主**；全表 478 条记录公式核验无反向符号冲突。
+正值 `DDG` / `EE` 对应 **S-型为主**，负值对应 **R-型为主**。EE 的方向采用实验提供者确认的 S−R 定义；全表 478 条数值与同号换算公式一致，数值一致性本身不能独立确认实验的 R/S 峰指认。
 
 ### 3. 固定数据划分
 
-当前配置使用 **3 个随机种子（`1, 12, 42`）× 3 个测试集比例（`0.15, 0.2, 0.3`）= 9 个固定划分**（`DATA_ID` 清单固化在 `DataSet/splits/`，重建数据时自动校验，防止测试集漂移）：
+当前配置使用 **6 个随机种子（`1, 12, 24, 36, 42, 88`）× 3 个测试集比例（`0.15, 0.2, 0.3`）= 18 个固定划分**（`DATA_ID` 清单固化在 `DataSet/splits/`，重建数据时自动校验，防止测试集漂移）：
 
 - **主划分 / 参考划分**：`seed=1, test_size=0.2`（`326 train` / `82 test`），同时共享全部 `70` 条 `BATCH=1` 作为 `extra`。
 
@@ -88,7 +88,7 @@ $$
 ### 2. 模型与超参数优化
 
 - **3 类树集成模型**：`XGBoost (xgb)`、`LightGBM (lgb)`、`Random Forest (rf)`。
-- **搜索策略**：仅在参考划分（`seed=1, test_size=0.2`）的 `train` 上执行 **5 折交叉验证**，默认采用 **Optuna（400 次试验，20 次热身，`objective_std_penalty = 0.1`）**，亦可在配置中切换为 `grid` 搜索；所得最优超参应用于全部 9 个划分训练。
+- **搜索策略**：仅在参考划分（`seed=1, test_size=0.2`）的 `train` 上执行 **5 折交叉验证**，默认采用 **Optuna（400 次试验，20 次热身，`objective_std_penalty = 0.1`）**，亦可在配置中切换为 `grid` 搜索；所得最优超参应用于全部 18 个划分训练。
 - **主模型显式锁定**：`primary = XGBoost + rdkit_xtb_acsf`（`seed=1, test_size=0.2`），不因单次试跑自动按测试分数覆盖主模型身份。
 
 ### 3. 评价边界说明
@@ -104,7 +104,7 @@ $$
 | 目录位置 | 说明 | 规模与状态 |
 |---|---|---|
 | `train/runs/baseline/` & `train/analysis/baseline/` | 已完成的完整基准实验及对应 `BATCH=0` 输入快照 | **405 个模型**（`3 模型 × 15 描述符 × 9 划分`），45 组超参；`verification.json` 复核通过（测试 RMSE 最大差异 `1.39e-16 < 1e-15`） |
-| `train/runs/DataSet/`、`train/analysis/DataSet/` & `train/predictions/DataSet/` | 当前重算特征下的流程验证结果 | 完成 `XGB@RDKit+xTB+ACSF` 400 次搜索、9 划分训练、主模型分析与 70 条 `BATCH=1` 外推预测（**非**新一轮完整 405 模型对比） |
+| `train/runs/DataSet/`、`train/analysis/DataSet/` & `train/predictions/DataSet/` | 当前重算特征下的流程验证结果 | 完成 `XGB@RDKit+xTB+ACSF` 400 次搜索、18 划分训练、主模型分析与 70 条 `BATCH=1` 外推预测（**非**新一轮完整 405 模型对比） |
 
 > 注：xTB 重新计算会引入微小浮点数值差异，因此复核 `baseline` 的 405 个模型必须使用其配套输入快照（`train/runs/baseline/inputs/`），不可直接替换为新计算的特征矩阵。
 
@@ -182,7 +182,7 @@ ACTIVE_CONFIG=/绝对路径/my_experiment.toml bash train/1_train_ml_model.sh
 # 1. 数据清洗与结构/划分清单校验
 python DataSet/scripts/prepare_data.py
 
-# 2. 计算原始分子描述符（若已有 2_raw_features/ 可跳过）并构建 9 划分 × 15 组合训练矩阵
+# 2. 计算原始分子描述符（若已有 2_raw_features/ 可跳过）并构建 18 划分 × 15 组合训练矩阵
 bash DataSet/1_build_raw_features.sh
 bash DataSet/2_build_ml_datasets.sh
 

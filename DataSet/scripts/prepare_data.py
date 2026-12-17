@@ -30,6 +30,7 @@ def prepare(output_dir: Path):
         if data[col].isna().any():
             raise ValueError(f'{col} 存在未解析的结构')
     data['REA_SMI_SOURCE'] = np.where(raw.REA_SMI.notna(), 'raw', np.where(data.BATCH == 1, 'curated_mapping', 'derived_from_sdf'))
+    # EE = (S - R)/(S + R); DDG = G_R^‡ - G_S^‡. Positive values favor S.
     derived = 2 * .001987 * (data.TEMP + 273.15) * np.arctanh(data.EE)
     data['DDG_RAW'] = raw.DDG
     data['DDG_DERIVED'] = derived

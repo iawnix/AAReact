@@ -116,6 +116,7 @@ def validate_numeric_values(
         )
 
 
+# EE = (S - R)/(S + R); DDG = G_R^‡ - G_S^‡. Positive values favor S.
 def calc_ddg_from_ee(temp_c: np.ndarray, ee: np.ndarray) -> np.ndarray:
     temp_k = temp_c + CELSIUS_TO_KELVIN
     return DDG_R_KCAL * temp_k * np.log((1.0 + ee) / (1.0 - ee))

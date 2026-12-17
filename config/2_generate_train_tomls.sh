@@ -22,6 +22,7 @@ TARGET_FILTER="${TARGET_FILTER:-}"
 SEARCH_FILTER="${SEARCH_FILTER:-}"
 MODEL_FILTER="${MODEL_FILTER:-}"
 DESCRIPTOR_FILTER="${DESCRIPTOR_FILTER:-}"
+SEED_FILTER="${SEED_FILTER:-}"
 
 selected_or_all() {
   local value="$1"
@@ -54,6 +55,7 @@ for target in "${TARGETS[@]}"; do
       done
     done
     for seed in "${SEEDS[@]}"; do
+      if [[ -n "${SEED_FILTER}" && "${seed}" != "${SEED_FILTER}" ]]; then continue; fi
       for test_size in "${TEST_SIZES[@]}"; do
         split_name="$(split_name_for "${seed}" "${test_size}")"
         "${PYTHON}" "${CONFIG_DIR}/scripts/gen_train_toml.py" --active-config "${ACTIVE_CONFIG}" \

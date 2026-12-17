@@ -7,7 +7,7 @@ extra_batches = [1]
 targets = ["ddg", "ee"]
 
 [splits]
-seeds = [1, 12, 42]
+seeds = [1, 12, 24, 36, 42, 88]
 test_sizes = [0.15, 0.2, 0.3]
 primary_seed = 1
 primary_test_size = 0.2

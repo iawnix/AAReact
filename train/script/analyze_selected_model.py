@@ -276,6 +276,7 @@ def calc_sign_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, int |
     }
 
 
+# EE = (S - R)/(S + R); DDG = G_R^‡ - G_S^‡. Positive values favor S.
 def calc_ddg_from_ee(temp_c: np.ndarray, ee: np.ndarray) -> np.ndarray:
     temp_k = np.asarray(temp_c, dtype=float) + CELSIUS_TO_KELVIN
     ee_arr = np.asarray(ee, dtype=float)
@@ -954,14 +955,14 @@ def plot_ee_ddg_mapping(output_dir: Path, source_df: pd.DataFrame | None) -> lis
         float(min(-3.05, df["DDG"].min() - 0.25)),
         float(max(3.05, df["DDG"].max() + 0.25)),
     )
-    ax.set_xlabel(r"Experimental ee = (R - S) / (R + S)")
-    ax.set_ylabel(r"$\Delta\Delta G = \Delta G_S^\ddagger - \Delta G_R^\ddagger$ (kcal mol$^{-1}$)")
+    ax.set_xlabel(r"Experimental ee = (S - R) / (S + R)")
+    ax.set_ylabel(r"$\Delta\Delta G = \Delta G_R^\ddagger - \Delta G_S^\ddagger$ (kcal mol$^{-1}$)")
     ax.set_title("ee-ddG sign convention", pad=5)
     ax.grid(axis="both", color=GRID_COLOR, linewidth=0.42)
     ax.text(
-        0.96,
+        0.60,
         0.89,
-        "R-major\npositive ee\npositive ddG",
+        "S-major\npositive ee\npositive ddG",
         transform=ax.transAxes,
         ha="right",
         va="top",
@@ -971,8 +972,8 @@ def plot_ee_ddg_mapping(output_dir: Path, source_df: pd.DataFrame | None) -> lis
     )
     ax.text(
         0.04,
-        0.20,
-        "S-major\nnegative ee\nnegative ddG",
+        0.40,
+        "R-major\nnegative ee\nnegative ddG",
         transform=ax.transAxes,
         ha="left",
         va="bottom",
@@ -1237,10 +1238,10 @@ def write_interpretation_notes(
         "",
         "## ee-ddG convention",
         "",
-        "The original ee is defined as `(R - S) / (R + S)`. The dataset uses:",
+        "The original ee is defined as `(S - R) / (S + R)`. The dataset uses:",
         "",
         "```text",
-        "DDG = DeltaG_S^ddagger - DeltaG_R^ddagger",
+        "DDG = DeltaG_R^ddagger - DeltaG_S^ddagger",
         "DDG = R * (TEMP + 273.15) * ln((1 + ee) / (1 - ee))",
         "ee = tanh(DDG / (2RT))",
         "```",
@@ -1262,8 +1263,8 @@ def write_interpretation_notes(
         "",
         "## SHAP interpretation rule",
         "",
-        "- Positive SHAP value raises DDG and pushes the prediction toward R-major / positive ee.",
-        "- Negative SHAP value lowers DDG and pushes the prediction toward S-major / negative ee.",
+        "- Positive SHAP value raises DDG and pushes the prediction toward S-major / positive ee.",
+        "- Negative SHAP value lowers DDG and pushes the prediction toward R-major / negative ee.",
         "",
         "## Contribution by descriptor source",
         "",

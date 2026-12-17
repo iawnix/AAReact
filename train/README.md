@@ -14,4 +14,6 @@
 
 基准主模型：seed=1、test_size=0.2、XGBoost、rdkit_xtb_acsf。可用 `script/verify_baseline.py` 验证 405 个模型的指标和主模型逐行预测，结果写入 `analysis/baseline/verification.json`。
 
-当前实验完成的是一个模型/描述符组合的 9 划分验证，不是全模型搜索。完整生成训练配置时若缺少某组合的 BestParams，会明确报错；不会替它套用另一模型的参数。
+当前实验完成的是一个模型/描述符组合的 18 划分验证，不是全模型搜索。完整生成训练配置时若缺少某组合的 BestParams，会明确报错；不会替它套用另一模型的参数。
+
+新增 seed=24、36、88 的结果见 [六种子对比](analysis/DataSet/train_metrics/seed_comparison.md)，包含各测试比例下的完整结果与均值、标准差。本次沿用已有 Optuna 参数，没有重新调参；主模型配置保持 seed=1、test_size=0.2。

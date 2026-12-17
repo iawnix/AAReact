@@ -178,6 +178,7 @@ def flatten_labels(labels: Any | None) -> list[str] | None:
     raise TypeError(f"Unsupported x_label type: {type(labels)}")
 
 
+# EE = (S - R)/(S + R); DDG = G_R^‡ - G_S^‡. Positive values favor S.
 def ddg_to_ee(ddg: np.ndarray, temp_c: np.ndarray) -> np.ndarray:
     temp_k = np.asarray(temp_c, dtype=float) + CELSIUS_TO_KELVIN
     if np.any(temp_k <= 0):

@@ -13,6 +13,8 @@ BATCH=1 包含 `REA-5` ~ `REA-11`，每种 10 条；全集催化剂与底物分�
 
 ## DDG 和数据来源
 
+本项目采用实验提供者确认的 `EE = (S - R) / (S + R)`，保存为小数，百分数为 `100 × EE`。正值表示 S 为主，负值表示 R 为主。与现有同号换算一致，`DDG = ΔG‡R - ΔG‡S`。
+
 原始 BATCH=1 只有 EE。清洗表中的 `DDG` 由下式补齐：
 
 ```text
@@ -29,7 +31,7 @@ DDG = 2 × 0.001987 × (TEMP + 273.15) × atanh(EE)
 - `test`：82 条 BATCH=0；
 - `extra`：70 条 BATCH=1。
 
-完整数据处理流程还会按 `config/active_experiment.toml` 生成 3 个 seed（1、12、42）和 3 个测试比例（0.15、0.2、0.3），共 9 个 BATCH=0 划分。每个划分都共享同一组 70 条 BATCH=1 `extra` 数据。
+完整数据处理流程还会按 `config/active_experiment.toml` 生成 6 个 seed（1、12、24、36、42、88）和 3 个测试比例（0.15、0.2、0.3），共 18 个 BATCH=0 划分。每个划分都共享同一组 70 条 BATCH=1 `extra` 数据。
 
 ## 目录
 
@@ -38,7 +40,7 @@ DDG = 2 × 0.001987 × (TEMP + 273.15) × atanh(EE)
 - `sdf/`：按 CAT、SOL、PRO_R、PRO_S、REA 分类的结构文件；
 - `2_raw_features/`：分子描述符原始特征；
 - `3_data_for_train/`：按目标、划分和描述符组合整理的训练文件；
-- `splits/`：主划分和 9 个配置划分清单（`baseline.json`、`catalog.json`）；
+- `splits/`：主划分和 18 个配置划分清单（`baseline.json`、`catalog.json`）；
 - `manifests/`：SDF 和数据清单。
 
 ## 重新生成

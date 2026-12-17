@@ -1,0 +1,20 @@
+{
+  "ee_definition": "(S - R) / (S + R)",
+  "definition_source": "实验提供者于 2026-12-17 确认；当前表不含 R/S 原始峰面积，无法独立复核峰指认",
+  "ddg_definition": "G_R^ddagger - G_S^ddagger",
+  "positive_values": "S-major",
+  "rows": 478,
+  "raw_ee_preserved": true,
+  "existing_raw_ddg_preserved": true,
+  "ddg_formula_max_abs_error": 4.951226095784023e-10,
+  "ee_inverse_max_abs_error": 3.8869486795878316e-10,
+  "target_arrays_checked": 72,
+  "prediction_checks": [
+    {
+      "file": "train/predictions/DataSet/extra_batch1/ddg_hyper_seed_1_test_0-2_search_optuna_split_seed_1_test_0-2_xgb_rdkit_xtb_acsf_extra_predictions.csv",
+      "rows": 70,
+      "pred_ee_max_abs_error": 1.1102230246251565e-16
+    }
+  ],
+  "correction_scope": "修正文档、分析脚本和图中的 R/S 方向；数据、模型、预测及评价指标数值不变"
+}

@@ -14,10 +14,10 @@
 
 ## ee-ddG convention
 
-The original ee is defined as `(R - S) / (R + S)`. The dataset uses:
+The original ee is defined as `(S - R) / (S + R)`. The dataset uses:
 
 ```text
-DDG = DeltaG_S^ddagger - DeltaG_R^ddagger
+DDG = DeltaG_R^ddagger - DeltaG_S^ddagger
 DDG = R * (TEMP + 273.15) * ln((1 + ee) / (1 - ee))
 ee = tanh(DDG / (2RT))
 ```
@@ -33,8 +33,8 @@ Formula check from `/home/iaw/DATA2/AAReact/DataSet/data/full_data_478.csv`:
 
 ## SHAP interpretation rule
 
-- Positive SHAP value raises DDG and pushes the prediction toward R-major / positive ee.
-- Negative SHAP value lowers DDG and pushes the prediction toward S-major / negative ee.
+- Positive SHAP value raises DDG and pushes the prediction toward S-major / positive ee.
+- Negative SHAP value lowers DDG and pushes the prediction toward R-major / negative ee.
 
 ## Contribution by descriptor source
 

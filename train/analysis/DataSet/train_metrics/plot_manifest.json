@@ -1,5 +1,5 @@
 {
-  "source_rows": 9,
+  "source_rows": 18,
   "summary_rows": 1,
   "primary_seed": 1,
   "primary_test_size": 0.2,
@@ -20,9 +20,18 @@
     "seed_12_test_0-15",
     "seed_12_test_0-2",
     "seed_12_test_0-3",
+    "seed_24_test_0-15",
+    "seed_24_test_0-2",
+    "seed_24_test_0-3",
+    "seed_36_test_0-15",
+    "seed_36_test_0-2",
+    "seed_36_test_0-3",
     "seed_42_test_0-15",
     "seed_42_test_0-2",
-    "seed_42_test_0-3"
+    "seed_42_test_0-3",
+    "seed_88_test_0-15",
+    "seed_88_test_0-2",
+    "seed_88_test_0-3"
   ],
   "outputs": [
     "summary_by_model_descriptor.csv",

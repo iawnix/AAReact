@@ -21,6 +21,7 @@ TARGET_FILTER="${TARGET_FILTER:-}"
 SEARCH_FILTER="${SEARCH_FILTER:-}"
 MODEL_FILTER="${MODEL_FILTER:-}"
 DESCRIPTOR_FILTER="${DESCRIPTOR_FILTER:-}"
+SEED_FILTER="${SEED_FILTER:-}"
 
 selected_or_all() {
   local value="$1"
@@ -112,6 +113,7 @@ for target in "${TARGETS[@]}"; do
     esac
 
     for seed in "${SEEDS[@]}"; do
+      if [[ -n "${SEED_FILTER}" && "${seed}" != "${SEED_FILTER}" ]]; then continue; fi
       for test_size in "${TEST_SIZES[@]}"; do
         train_split_name="$(split_name_for "${seed}" "${test_size}")"
         config_dir="${GENERATED_CONFIG_ROOT}/train/${target}/hyper_${HYPER_SPLIT_NAME}/search_${search_method}/${train_split_name}"
